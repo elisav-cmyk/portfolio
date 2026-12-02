@@ -65,14 +65,14 @@ const results: Stat[] = [
     detail: "Grubhub Direct restaurants that listed their site on Google Business Profile received nearly 20x the orders in testing",
   },
   {
-    value: "+35.2%",
+    value: "+37.2%",
     label: "Individual Subscriptions",
-    detail: "JPASS sales year over year, with net revenue up 25%",
+    detail: "JPASS sales in 2026 through November 24, versus the same period in 2025, with net revenue up 32% through October",
   },
   {
     value: "40% → 63%",
     label: "Login Success",
-    detail: "Clearer login error messages raised sign-in success for institutional users",
+    detail: "Clearer login error messages, launched in September 2023, raised sign-in success for institutional users",
   },
 ];
 
