@@ -67,7 +67,7 @@ const results: Stat[] = [
   {
     value: "+37.2%",
     label: "Individual Subscriptions",
-    detail: "JPASS sales year over year as of November 24, 2026, with net revenue up 32% through October",
+    detail: "JPASS sales in 2026 through November 24, versus the same period in 2025, with net revenue up 32% through October",
   },
   {
     value: "40% → 63%",
