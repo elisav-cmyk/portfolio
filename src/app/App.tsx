@@ -644,7 +644,7 @@ const PortfolioWireframes = () => {
             {[
               {
                 title: "AI That Shows Its Sources",
-                subtitle: "The JSTOR Research Tool: ask, discover and validate every answer",
+                subtitle: "The JSTOR Research Tool: AI answers linked to the passage they came from",
                 metric: "~11,400 institutions",
                 company: "JSTOR",
                 id: "ethical-ai",
@@ -664,7 +664,7 @@ const PortfolioWireframes = () => {
               },
               {
                 title: "Bringing Back the RAZR",
-                subtitle: "The Android RAZR: reimagining an icon for the smartphone age",
+                subtitle: "The Android RAZR: the classic flip phone, back as a foldable",
                 metric: "Shaped Google's foldable cover-screen patterns",
                 company: "Motorola",
                 id: "razr-foldable",

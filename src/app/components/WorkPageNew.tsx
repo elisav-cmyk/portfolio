@@ -174,7 +174,7 @@ export const WorkPageContent: React.FC<WorkPageProps> = ({
       image: imgImageEthicalAiResearchTool,
       tag: "AI Search",
       year: "2023-2026", title: "AI That Shows Its Sources",
-      company: "The JSTOR Research Tool: ask, discover and validate every answer",
+      company: "The JSTOR Research Tool: AI answers linked to the passage they came from",
       caseStudyId: "ethical-ai",
     },
     {
@@ -190,7 +190,7 @@ export const WorkPageContent: React.FC<WorkPageProps> = ({
       tag: "Devices",
       year: "2016-2020",
       title: "Bringing Back the RAZR",
-      company: "The Android RAZR: reimagining an icon for the smartphone age",
+      company: "The Android RAZR: the classic flip phone, back as a foldable",
       caseStudyId: "razr-foldable",
     },
     {
@@ -223,14 +223,14 @@ export const WorkPageContent: React.FC<WorkPageProps> = ({
       tag: "Camera",
       year: "2019-2020",
       title: "Starting the Camera Over",
-      company: "Motorola's Camera app, rebuilt so it could grow",
+      company: "Motorola's Camera app, rebuilt for multi-lens phones and taller screens",
       caseStudyId: "camera-redesign",
     },
     {
       image: imgMotoCard,
       tag: "Devices",
       year: "2016-2020", title: "Turning Hidden Features into Daily Habits",
-      company: "The Moto app: from a list of settings to a reason to explore",
+      company: "The Moto app: from a list of settings to tips and tutorials",
       caseStudyId: "moto-app",
     },
     {

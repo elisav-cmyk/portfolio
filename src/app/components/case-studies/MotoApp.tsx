@@ -16,13 +16,13 @@ const data: CaseStudyData = {
   tag: 'Devices',
   years: '2016-2020',
   title: 'Turning Hidden Features into Daily Habits',
-  subtitle: "The Moto app: from a list of settings to a reason to explore",
+  subtitle: "The Moto app: from a list of settings to tips and tutorials",
   role: 'Design Director, then Global UX Director, Motorola Mobility',
   partners: 'Product Management, Engineering, Research, Marketing',
   glance: "Led the redesign of the Moto app from a list of settings into an editorial app that helped 23M+ active users discover features like Moto Display.",
   context: ["Motorola phones ran a mostly \"pure\" version of Android, so people rarely noticed the features unique to Moto phones. Yet the ones people found became daily habits: Moto Display, which let them screen notifications at a glance without getting pulled into their phone; chopping twice to turn on the flashlight; and twisting the wrist to open the camera. The Moto app, where those features lived, was mostly a collection of settings."],
   moves: [
-    { title: "Showcasing Moto’s Best Features", paragraphs: ["I drove the vision of the Moto app as an educational, brand-building app, coordinating several product management and software teams. The redesign, launched on the Moto G7, turned a list of settings into quick tips and tutorials for the features that mattered most."] },
+    { title: "Turned settings into tips", paragraphs: ["I drove the vision of the Moto app as an educational, brand-building app, coordinating several product management and software teams. The redesign, launched on the Moto G7, turned a list of settings into quick tips and tutorials for the features that mattered most."] },
     { title: "Gave writing a bigger role", paragraphs: ["I encouraged my copywriter to set the content strategy and a roadmap for new categories, such as Tips and Personalize, which gave people more reasons to come back and explore their phones."] },
     { title: "Built a shared illustration system", paragraphs: ["My creative lead and a senior designer in Chicago created a mix-and-match illustration library, so designers in any studio could build new illustrations quickly."] },
     { title: "Made animation work everywhere", paragraphs: ["Earlier attempts to use Lottie animations had run into technical conflicts. I set up a proof of concept with developers in Brazil, drove security approval with legal, and negotiated Lottie's integration into Motorola's framework, which fixed problems with different screen shapes and saved significant space."] },
@@ -51,7 +51,7 @@ const data: CaseStudyData = {
     'More than 23 million active users and a 4.3 rating on the Play Store, as of 2020. The app has changed significantly since.',
   ],
   why: [
-    'This app is an example of my passion for brand, craft and design fidelity, and of how closely my team worked with research, other studios, product management and engineering.',
+    'This app shows the brand, craft and design fidelity I care about, and how closely my team worked with research, other studios, product management and engineering.',
   ],
   videos: [
     {

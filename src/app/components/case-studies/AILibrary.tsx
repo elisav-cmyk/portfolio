@@ -15,7 +15,7 @@ const data: CaseStudyData = {
   role: 'Director, Product Design, JSTOR',
   partners: 'Product Management, Engineering, Research, Outreach, Legal, Insights, Portico',
   glance: "Led design for JSTOR Seeklight, AI that drafts archival descriptions for archivists to review, cutting a 9 to 10 week project to a first pass in under 2 hours. Winner of the 2025 C.F.W. Coker Award.",
-  context: ["Up to 95% of special collections in libraries and archives are unprocessed or undigitized, so they stay hidden from the researchers who need them. ITHAKA set out to build JSTOR Digital Stewardship Services to clear that backlog with responsible AI and add a source of revenue beyond content licensing."],
+  context: ["Up to 95% of special collections in libraries and archives are unprocessed or undigitized, so they stay hidden from the researchers who need them. ITHAKA set out to build JSTOR Digital Stewardship Services to clear that backlog with AI that archivists review, and to add a source of revenue beyond content licensing."],
   moves: [
     { title: "Drew the vision first", paragraphs: ["Before there was a product, I created the \"Better Together\" narrative, a visiontype and Horizon 1 to 3 design narratives. Teams said they helped them understand the strategy and move fast while so much was still undefined."] },
     { title: "Designed AI that archivists control", paragraphs: ["JSTOR Seeklight uses multiple LLMs to draft item descriptions and transcripts, and archivists review and approve everything it produces."] },

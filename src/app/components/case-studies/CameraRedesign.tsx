@@ -12,7 +12,7 @@ const data: CaseStudyData = {
   tag: 'Camera',
   years: '2019-2020',
   title: 'Starting the Camera Over',
-  subtitle: "Motorola's Camera app, rebuilt so it could grow",
+  subtitle: "Motorola's Camera app, rebuilt for multi-lens phones and taller screens",
   role: 'Global UX Director, Motorola Mobility',
   partners: 'Product Marketing, Product Management, Engineering, User Insights Research',
   glance: "Coached a team of 3 designers through rebuilding Motorola's Camera app across every device tier, using three rounds of remote research to settle design debates.",
@@ -22,7 +22,7 @@ const data: CaseStudyData = {
     { title: "Earned the right to start over", paragraphs: ["I supported them, with conditions: target a high-tier phone the business wanted to feature, and get buy-in from product marketing, software product management and engineering. The team held a kickoff with those partners and gathered their pain points and ideas."] },
     { title: "Prototyped without waiting for engineering", paragraphs: ["I encouraged the team to build interactive prototypes in ProtoPie, which a design team in Brazil had been testing. When lockdown hit, they kept going remotely and completed three rounds of research across four design directions."] },
     { title: "Coached the coach", paragraphs: ["Two of the designers were new, so I paired them with a UX mentor I was coaching to become a design manager. She led an audit that sorted every camera feature by how often people used it, and the team updated its design principles to test every decision."] },
-    { title: "Rethought how the camera talks to people", paragraphs: ["An audit found Motorola phones were saying too much. People received about 60 notifications a day and dismissed 80 to 85% of feature-discovery notifications. The camera app alone used seven ways to show a message, so the team matched each message to one clear pattern."] },
+    { title: "Cut down the camera's messages", paragraphs: ["An audit found Motorola phones were saying too much. People received about 60 notifications a day and dismissed 80 to 85% of feature-discovery notifications. The camera app alone used seven ways to show a message, so the team matched each message to one clear pattern."] },
     { title: "Let research settle the debates", paragraphs: ["When testing didn't settle taps versus swipes, I drew on my own years as a researcher and encouraged them to support both. In the final design, you can swipe along the bottom to change modes, or tap a mode to switch."] },
   ],
   figures: [

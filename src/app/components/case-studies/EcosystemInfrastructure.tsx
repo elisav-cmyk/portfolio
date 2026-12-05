@@ -42,7 +42,7 @@ const data: CaseStudyData = {
     'One admin experience in place of several separate tools.',
   ],
   why: [
-    'Good systems let a small design team do consistent, accessible work across a larger organization. They are how quality outlasts any one project.',
+    'Good systems let a small design team do consistent, accessible work across a larger organization.',
   ],
 };
 
