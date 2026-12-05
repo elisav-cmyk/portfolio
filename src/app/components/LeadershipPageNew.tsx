@@ -204,7 +204,7 @@ export const LeadershipPageContent = () => {
               <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-12">
                 <div className="flex-1 space-y-5">
                   <p className={body}>
-                    I build design teams and take on hard problems at scale: the Android RAZR foldable, which earned a
+                    I build design teams and lead large, hard projects: the Android RAZR foldable, which earned a
                     Red Dot &quot;Best of the Best&quot;; an LLM research tool rolled out to about 11,400 institutions;
                     and hybrid AI search for a platform that serves 111M+ people a year.
                   </p>
@@ -252,7 +252,7 @@ export const LeadershipPageContent = () => {
             </div>
             <div className={`${cardInner} lg:mx-0`}>
               <h3 className="font-body font-medium text-white mb-3 text-body lg:font-heading lg:font-normal lg:text-h3 lg:mb-4">
-                Strategic Subtraction: the &quot;One Nav&quot; Decision
+                Retiring &quot;One Nav&quot; for Android 10 Gestures
               </h3>
               <p className="font-body text-white text-body lg:text-quote max-w-[68ch]">
                 When Android 10 introduced native gestures that competed with our own navigation, I brought my lead

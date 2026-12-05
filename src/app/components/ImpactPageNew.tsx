@@ -86,7 +86,7 @@ const recognition = [
     text: "Zero automated errors on the JSTOR homepage and a 98% improvement in accessibility errors, through a dedicated program of automated checks and manual audits.",
   },
   {
-    title: "AI Built on Trust",
+    title: "Source-Linked AI Answers",
     text: "Set the design principles for JSTOR's AI research tool: answers link to their source text, and the tool guides research rather than writing for the researcher.",
   },
   {
