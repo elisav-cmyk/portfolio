@@ -574,7 +574,7 @@ const PortfolioWireframes = () => {
               ) : (
                 <span key={i} aria-hidden="true" className="aspect-square relative overflow-hidden flex items-end p-[clamp(0.5rem,1.2vw,1.125rem)] bg-secondary">
                   <img src={portraitImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
-                  <span className="relative bg-background px-2 py-1 font-body uppercase leading-snug tracking-[0.08em]" style={{ fontSize: "clamp(0.5625rem, 0.9vw, 0.75rem)" }}>
+                  <span className="relative bg-background px-2 py-1 font-body uppercase max-[399px]:hidden leading-snug tracking-[0.08em]" style={{ fontSize: "clamp(0.5625rem, 0.9vw, 0.75rem)" }}>
                     Design<br />leader
                   </span>
                 </span>

@@ -68,4 +68,6 @@
   .band-ink.cells, .band-ink.cells-flex,
   .band-ink.cells > *, .band-ink.cells-flex > * { border-color: #3a3a37; }
   .serif { font-family: var(--font-heading); }
+  /* Safety net: a long word in a narrow cell wraps instead of spilling past the hairline. */
+  .cells :is(h1,h2,h3,h4,p,dd,li,blockquote), .cells-flex :is(h1,h2,h3,h4,p,dd,li,blockquote) { overflow-wrap: break-word; min-width: 0; }
 }

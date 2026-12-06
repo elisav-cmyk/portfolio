@@ -112,13 +112,13 @@ const ProjectRow: React.FC<ProjectCardProps> = ({
       e.preventDefault();
       onCaseStudyClick(caseStudyId);
     }}
-    className="group grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-1 px-5 py-4 no-underline hover:bg-secondary transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-primary"
+    className="group grid grid-cols-1 min-[420px]:grid-cols-[1fr_auto] items-start gap-x-4 gap-y-1 px-5 py-4 no-underline hover:bg-secondary transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-primary"
   >
-    {/* Row 1: title and pill always share a line; a long title wraps beside the pill. */}
+    {/* Row 1: title and pill share a line from 420px; on the narrowest phones the pill drops below the title. */}
     <h2 className="m-0 font-heading font-medium text-foreground text-[1.375rem] leading-snug min-w-0 group-hover:text-primary">{title}</h2>
-    <span className="pill shrink-0">{tag}</span>
+    <span className="pill shrink-0 justify-self-start row-start-2 min-[420px]:row-start-auto">{tag}</span>
     {/* Row 2: the year and chevron are kept together so the chevron never wraps alone. */}
-    <p className="col-span-2 font-body text-muted-foreground text-small">
+    <p className="min-[420px]:col-span-2 font-body text-muted-foreground text-small">
       {company} ·{" "}
       <span className="whitespace-nowrap">
         {year}
