@@ -40,16 +40,16 @@ const valueSize = { lead: "text-stat-lg", wide: "text-stat", small: "text-h2" };
 
 const BentoTile: React.FC<Tile> = ({ size, kicker, tint, value, label, detail }) => (
   <div
-    className={`${tileLayout[size]} ${tint ? "bg-secondary" : "bg-white"} rounded-[2px] p-5 flex flex-col justify-end gap-1`}
+    className={`${tileLayout[size]} ${tint ? "bg-secondary" : ""} p-5 flex flex-col justify-end gap-1`}
   >
     {kicker && (
-      <div className="font-body font-medium text-secondary-foreground text-label uppercase tracking-caps mb-auto pb-4">
+      <div className="cell-label mb-auto pb-4">
         {kicker}
       </div>
     )}
-    <div className={`font-heading text-secondary-foreground leading-none ${valueSize[size]}`}>{value}</div>
+    <div className={`font-heading text-foreground leading-none ${valueSize[size]}`}>{value}</div>
     <div className="font-body font-medium text-foreground text-body mt-1">{label}</div>
-    <div className="font-body text-foreground text-small">{detail}</div>
+    <div className="font-body text-muted-foreground text-small">{detail}</div>
   </div>
 );
 
@@ -95,31 +95,23 @@ const recognition = [
   },
 ];
 
+// Each section opens with a title row in the grid: the title cell, then an empty cell.
 const SectionHeading: React.FC<{ id: string; children: React.ReactNode }> = ({
   id,
   children,
 }) => (
-  <h2
-    id={id}
-    className="mb-8 font-heading text-white text-h2 uppercase tracking-caps"
-  >
-    {children}
-  </h2>
+  <div className="cells grid-cols-1">
+    <h2 id={id} className="m-0 px-5 pt-8 pb-5 font-heading font-medium text-[1.875rem] leading-tight scroll-mt-24">
+      {children}
+    </h2>
+  </div>
 );
 
-const StatCard: React.FC<Stat & { large?: boolean }> = ({ value, label, detail, large }) => (
-  <div className="bg-secondary border border-border rounded-[2px] p-6 text-center flex flex-col gap-2">
-    <div
-      className="font-heading text-secondary-foreground text-stat"
-    >
-      {value}
-    </div>
-    <div className="font-body text-muted-foreground text-body">
-      {label}
-    </div>
-    <div className="font-body text-foreground text-small">
-      {detail}
-    </div>
+const StatCard: React.FC<Stat & { large?: boolean }> = ({ value, label, detail }) => (
+  <div className="px-5 pt-6 pb-7 flex flex-col gap-2">
+    <div className="font-heading text-foreground text-stat">{value}</div>
+    <div className="font-body text-foreground text-body font-medium">{label}</div>
+    <div className="font-body text-muted-foreground text-small max-w-[48ch]">{detail}</div>
   </div>
 );
 
@@ -134,52 +126,57 @@ export const ImpactPageContent: React.FC<ImpactPageProps> = ({
     variants={pageVariants}
     transition={pageTransition}
   >
-    <div className="w-full bg-secondary-foreground">
-      <div className="marketing-grid py-16">
-        <div className="max-w-(--page-width) mx-auto">
-          <div className="mb-12">
-            <h1 className="mb-4 font-heading text-white text-display uppercase tracking-caps">
-              Impact
-            </h1>
-            <p className="font-body text-white text-lead max-w-[60ch]">
-              Results from AI search, local commerce, mobile platforms and the teams behind them
-            </p>
-          </div>
-
-          <section className="mb-12">
-            <SectionHeading id="results">Business Results</SectionHeading>
-            <div className="grid sm:grid-cols-2 gap-6">
-              {results.map((s) => (
-                <StatCard key={s.label} {...s} large />
-              ))}
-            </div>
-          </section>
-
-          <section className="mb-12">
-            <SectionHeading id="by-the-numbers">By the Numbers</SectionHeading>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {numbers.map((s) => (
-                <BentoTile key={s.label} {...s} />
-              ))}
-            </div>
-          </section>
-
-          <section>
-            <SectionHeading id="industry-recognition">Recognition</SectionHeading>
-            <div className="grid md:grid-cols-2 gap-6">
-              {recognition.map((r) => (
-                <div key={r.title} className="bg-white rounded-[2px] p-6">
-                  <h3 className="font-body text-primary mb-2 text-body">
-                    {r.title}
-                  </h3>
-                  <p className="font-body text-secondary-foreground text-small">
-                    {r.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
+    {/* Green header with the page title; the numbers sit on white below it. */}
+    <div className="shell pt-6 pb-12">
+      <div className="cells grid-cols-1 md:grid-cols-3">
+        <div className="md:col-span-2 px-5 pt-10 pb-8">
+          <h1 className="m-0 font-heading font-medium" style={{ fontSize: "clamp(3rem, 7vw, 6rem)", lineHeight: 1 }}>
+            Impact
+          </h1>
         </div>
+        <div className="px-5 pt-10 pb-8 flex items-end">
+          <p className="m-0 font-body text-muted-foreground text-lead">
+            Results from AI search, local commerce, mobile platforms and the teams behind them
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div className="band-white">
+      <div className="shell pt-12 pb-16">
+        <section className="mb-12">
+          <SectionHeading id="results">Business Results</SectionHeading>
+          <div className="cells grid-cols-1 sm:grid-cols-2 border-t-0">
+            {results.map((s) => (
+              <StatCard key={s.label} {...s} large />
+            ))}
+          </div>
+        </section>
+
+        <section className="mb-12">
+          <SectionHeading id="by-the-numbers">By the Numbers</SectionHeading>
+          <div className="cells grid-cols-2 md:grid-cols-4 border-t-0">
+            {numbers.map((s) => (
+              <BentoTile key={s.label} {...s} />
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <SectionHeading id="industry-recognition">Recognition</SectionHeading>
+          <div className="cells grid-cols-1 md:grid-cols-2 border-t-0">
+            {recognition.map((r) => (
+              <div key={r.title} className="px-5 pt-6 pb-7">
+                <h3 className="m-0 font-heading font-medium text-[1.375rem] leading-snug mb-2">
+                  {r.title}
+                </h3>
+                <p className="m-0 font-body text-muted-foreground text-small max-w-[56ch]">
+                  {r.text}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   </motion.div>

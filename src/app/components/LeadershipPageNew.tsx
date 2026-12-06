@@ -10,13 +10,12 @@ export const LEADERSHIP_SECTIONS = [
   { id: 'partners-say', label: 'What Partners Say' },
 ];
 
-const card =
-  "bg-white rounded-[2px] border border-border p-8";
+const card = "p-6 md:p-8";
 const body = "font-body text-foreground text-body max-w-[68ch]";
-const cardTitle = "font-body font-medium text-foreground mb-3 text-body";
+const cardTitle = "m-0 font-heading font-medium text-foreground mb-3 text-[1.375rem] leading-snug";
 // Card content sits in one reading column, centered in the card, so headings,
 // paragraphs and links share the same left and right edges.
-const cardInner = "max-w-[68ch] mx-auto";
+const cardInner = "max-w-[68ch]";
 
 const Section: React.FC<{ id: string; title: string; intro?: string; last?: boolean; children: React.ReactNode }> = ({
   id,
@@ -25,14 +24,15 @@ const Section: React.FC<{ id: string; title: string; intro?: string; last?: bool
   last,
   children,
 }) => (
-  <section id={id} className="bg-accent w-full scroll-mt-24">
-    <div className={`marketing-grid pt-12 lg:pt-16 ${last ? 'pb-12 lg:pb-16' : 'pb-0'}`}>
-      <div className="max-w-(--page-width) mx-auto">
-        <h2 className="font-heading text-foreground mb-8 text-h2 uppercase tracking-caps">{title}</h2>
-        {intro && <p className={`${body} mb-8`}>{intro}</p>}
-        {children}
+  // A title row (title cell beside the intro cell), then the section's own cells.
+  <section id={id} className={`scroll-mt-24 ${last ? '' : 'mb-12'}`}>
+    <div className="cells-flex">
+      <div className="cell-side">
+        <h2 className="m-0 font-heading font-medium text-[1.875rem] leading-tight">{title}</h2>
       </div>
+      <div className="cell-main">{intro && <p className={`${body} m-0`}>{intro}</p>}</div>
     </div>
+    <div className="[&>*]:border-t-0">{children}</div>
   </section>
 );
 
@@ -192,51 +192,45 @@ const CareerTimeline: React.FC = () => {
 
 export const LeadershipPageContent = () => {
   return (
-    <div className="w-full bg-background">
-      {/* Intro */}
-      <section className="bg-accent w-full">
-        <div className="marketing-grid pt-12 lg:pt-16 pb-0">
-          <div className="max-w-(--page-width) mx-auto">
-            <h1 className="font-heading text-foreground mb-12 text-display uppercase tracking-caps">Leadership</h1>
-
-            {/* Intro card: text on the left, jump links in a sidebar that stacks below on narrow screens */}
-            <div className="bg-white rounded-[2px] p-6 md:p-10">
-              <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 lg:gap-12">
-                <div className="flex-1 space-y-5">
-                  <p className={body}>
-                    I build design teams and lead large, hard projects: the Android RAZR foldable, which earned a
-                    Red Dot &quot;Best of the Best&quot;; an LLM research tool rolled out to about 11,400 institutions;
-                    and hybrid AI search for a platform that serves 111M+ people a year.
-                  </p>
-                  <p className={body}>
-                    My job is to connect what customers need with what engineering can build, make the call clearly, and
-                    give senior leads room to do their best work. I&apos;ve led teams on three continents, including two
-                    and a half years living in São Paulo and running studios in China across a 13-hour time difference.
-                  </p>
-                </div>
-
-                <nav
-                  aria-label="On this page"
-                  className="w-full lg:w-72 shrink-0 border-t lg:border-t-0 lg:border-l border-border pt-5 lg:pt-0 lg:pl-8"
-                >
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-                    {LEADERSHIP_SECTIONS.map((s) => (
-                      <li key={s.id}>
-                        <a href={`#${s.id}`} className="font-body text-primary hover:underline text-body">
-                          → {s.label}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
-              </div>
-            </div>
+    <div className="w-full">
+      {/* Intro on the green ground */}
+      <div className="shell pt-6 pb-12">
+        <div className="cells grid-cols-1">
+          <div className="px-5 pt-10 pb-8">
+            <h1 className="m-0 font-heading font-medium" style={{ fontSize: 'clamp(3rem, 7vw, 6rem)', lineHeight: 1 }}>Leadership</h1>
           </div>
         </div>
-      </section>
+        <div className="cells-flex border-t-0">
+          <div className="cell-main flex flex-col gap-5">
+            <p className={`${body} m-0`}>
+              I build design teams and lead large, hard projects: the Android RAZR foldable, which earned a
+              Red Dot &quot;Best of the Best&quot;; an LLM research tool rolled out to about 11,400 institutions;
+              and hybrid AI search for a platform that serves 111M+ people a year.
+            </p>
+            <p className={`${body} m-0`}>
+              My job is to connect what customers need with what engineering can build, make the call clearly, and
+              give senior leads room to do their best work. I&apos;ve led teams on three continents, including two
+              and a half years living in São Paulo and running studios in China across a 13-hour time difference.
+            </p>
+          </div>
+          <nav aria-label="On this page" className="cell-side !p-0 flex flex-col">
+            {LEADERSHIP_SECTIONS.map((s) => (
+              <a key={s.id} href={`#${s.id}`} className="cell-link border-b border-border last:border-b-0">
+                {s.label}<span aria-hidden="true">↓</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+      </div>
 
+      <div className="band-white">
+      <div className="shell pt-12 pb-16">
       <Section id="career" title="Career at a Glance">
-        <CareerTimeline />
+        <div className="cells">
+          <div className="p-6 md:p-8">
+            <CareerTimeline />
+          </div>
+        </div>
       </Section>
 
       <Section
@@ -245,8 +239,8 @@ export const LeadershipPageContent = () => {
         intro="My work with Android started before Android did. Over 18.5 years at Motorola, I worked with Google's platform teams as a partner and across a negotiating table."
       >
         {/* Bento from 1024px: the lead story takes the tall left tile, the two shorter cards stack on the right. */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-          <div className="bg-primary rounded-[2px] p-8 lg:col-span-3 lg:row-span-2 lg:p-10 lg:flex lg:flex-col lg:justify-between lg:gap-10">
+        <div className="cells grid-cols-1 lg:grid-cols-5">
+          <div className="on-dark bg-foreground text-background p-8 lg:col-span-3 lg:row-span-2 lg:p-10 lg:flex lg:flex-col lg:justify-between lg:gap-10">
             <div aria-hidden="true" className="hidden lg:block font-body font-medium text-white/80 text-label uppercase tracking-caps">
               Android 10
             </div>
@@ -284,7 +278,7 @@ export const LeadershipPageContent = () => {
         title="Building Teams and Systems"
         intro="I've led nearly every discipline a design organization needs, from UX, UI, motion and industrial design to research, content and accessibility, and hired 20+ designers and design leaders. I hire for the gap, then give people the space to lead. I've also advised graduate students at Northwestern University since 2018."
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="cells grid-cols-1 md:grid-cols-2">
           <Card title="A new team for the RAZR relaunch">
             <p className={body}>
               I gave the 2019 RAZR relaunch to a team new to this kind of work and managed them directly through
@@ -312,21 +306,26 @@ export const LeadershipPageContent = () => {
         </div>
       </Section>
 
-      <section id="partners-say" className="bg-accent w-full scroll-mt-24">
-        <div className="marketing-grid pt-12 lg:pt-16 pb-12 lg:pb-16">
-          <div className="max-w-(--page-width) mx-auto mb-8">
-            <h2 className="font-heading text-foreground mb-4 text-h2 uppercase tracking-caps">What Partners Say</h2>
-            <p className="font-body text-foreground mb-1 text-body">
-              What direct reports, peers and managers say when I don&apos;t know who&apos;s speaking.
-            </p>
-            <p className="font-body text-muted-foreground text-small">
-              From anonymous 360 assessments by Leadership Circle (2024) and the Linkage Institute (2019).
-            </p>
+      <section id="partners-say" className="scroll-mt-24">
+        <div>
+          <div className="cells-flex">
+            <div className="cell-side">
+              <h2 className="m-0 font-heading font-medium text-[1.875rem] leading-tight">What Partners Say</h2>
+            </div>
+            <div className="cell-main">
+              <p className="m-0 font-body text-foreground mb-1 text-body">
+                What direct reports, peers and managers say when I don&apos;t know who&apos;s speaking.
+              </p>
+              <p className="m-0 font-body text-muted-foreground text-small">
+                From anonymous 360 assessments by Leadership Circle (2024) and the Linkage Institute (2019).
+              </p>
+            </div>
           </div>
+          <div className="[&>*]:border-t-0">
           {(() => {
             const [strategic, connectorA, connectorB, feature, catalystB] = quotes;
             const Caption = ({ q, dark }: { q: typeof quotes[number]; dark?: boolean }) => (
-              <figcaption className={`font-body ${dark ? 'text-white/85' : 'text-secondary-foreground'} text-small`}>
+              <figcaption className={`font-body ${dark ? 'text-white/85' : 'text-muted-foreground'} text-small`}>
                 <strong>{q.source}</strong>, {q.detail}
               </figcaption>
             );
@@ -336,11 +335,11 @@ export const LeadershipPageContent = () => {
             // credit at the bottom. On phones the boxes stack in reading order.
             const Box = ({ q, className, dark, lead }: { q: typeof quotes[number]; className: string; dark?: boolean; lead?: boolean }) => (
               <figure
-                className={`${className} ${dark ? 'on-dark bg-primary' : 'bg-white'} rounded-[2px] flex flex-col p-6 md:p-8 lg:p-10`}
+                className={`${className} ${dark ? 'on-dark bg-foreground text-background' : ''} flex flex-col p-6 md:p-8 lg:p-10`}
               >
                 <span className={`pill mb-6 ${dark ? 'pill-dark' : ''}`}>{q.tag}</span>
                 <blockquote
-                  className={`font-heading mb-6 flex-1 ${dark ? 'text-white' : 'text-secondary-foreground'} ${lead ? 'text-quote-lg max-w-[40ch]' : 'text-quote'}`}
+                  className={`m-0 font-heading italic mb-6 flex-1 ${dark ? 'text-white' : 'text-foreground'} ${lead ? 'text-quote-lg max-w-[40ch]' : 'text-quote'}`}
                 >
                   &ldquo;{q.text}&rdquo;
                 </blockquote>
@@ -351,7 +350,7 @@ export const LeadershipPageContent = () => {
             // the other four in a 2 x 2 grid. Desktop: three columns, with the
             // lead two columns wide beside one quote, then three below.
             return (
-              <div className="max-w-(--page-width) mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
+              <div className="cells grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                 <Box q={feature} lead dark className="md:col-span-2" />
                 <Box q={catalystB} className="" />
                 <Box q={strategic} className="" />
@@ -360,8 +359,11 @@ export const LeadershipPageContent = () => {
               </div>
             );
           })()}
+          </div>
         </div>
       </section>
+      </div>
+      </div>
     </div>
   );
 };

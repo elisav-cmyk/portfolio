@@ -5,6 +5,7 @@
 @import './default_theme.css';
 @import './globals.css';
 @import './pills.css';
+@import './modular.css';
 
 /* Keyboard focus: one clear ring on every link, button and control. */
 :where(a, button, [tabindex]:not([tabindex="-1"]), iframe):focus-visible {
@@ -14,7 +15,7 @@
   outline-offset: 3px;
 }
 
-/* On dark green sections the ring turns white so it stays visible. */
+/* On ink sections the ring turns white so it stays visible. */
 .on-dark :focus-visible {
   outline-color: #fff;
 }

@@ -54,8 +54,6 @@ export interface CaseStudyData {
   videos?: { src: string; title: string; caption?: string }[];
 }
 
-const body = "font-body text-[#1b1c15] text-body";
-const h2 = "font-heading text-[#1b1c15] text-h2";
 
 // A row of screenshots you can scroll sideways. Arrow buttons move one image
 // at a time, and each one fades out when there is nothing more that way.
@@ -93,13 +91,13 @@ const Gallery: React.FC<{ images: { src: string; alt: string }[]; caption?: stri
       aria-label={dir === 1 ? 'Next screenshot' : 'Previous screenshot'}
       aria-hidden={hidden}
       tabIndex={hidden ? -1 : 0}
-      className={`absolute top-1/2 -translate-y-1/2 ${dir === 1 ? 'right-2' : 'left-2'} w-11 h-11 flex items-center justify-center bg-white border border-border rounded-[2px] text-primary hover:border-primary transition-[opacity,border-color] duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary ${hidden ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+      className={`absolute top-1/2 -translate-y-1/2 ${dir === 1 ? 'right-2' : 'left-2'} w-11 h-11 flex items-center justify-center bg-white border border-border text-primary hover:border-primary transition-[opacity,border-color] duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-primary ${hidden ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
     >
       {dir === 1 ? <ChevronRight size={20} aria-hidden="true" /> : <ChevronLeft size={20} aria-hidden="true" />}
     </button>
   );
   return (
-    <figure className="marketing-grid my-16 md:my-20">
+    <figure className="cell-full m-0 px-5 py-8">
       <div className="relative">
         <div
           ref={row}
@@ -122,7 +120,7 @@ const Gallery: React.FC<{ images: { src: string; alt: string }[]; caption?: stri
                 src={img.src}
                 alt={img.alt}
                 onLoad={update}
-                className={`${tall ? 'h-56 sm:h-[26rem]' : 'h-64 sm:h-80'} w-auto rounded-[2px] border border-border`}
+                className={`${tall ? 'h-56 sm:h-[26rem]' : 'h-64 sm:h-80'} w-auto`}
               />
             </div>
           ))}
@@ -143,16 +141,15 @@ const Figure: React.FC<{ figure: CaseStudyFigure }> = ({ figure }) => {
   if (figure.gallery) {
     return <Gallery images={figure.gallery} caption={figure.caption} tall={figure.galleryTall} />;
   }
-  const wide = figure.width === 'wide';
   if (figure.video) {
     const still = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return (
-      <figure className="blog-grid my-16 md:my-20">
+      <figure className="cell-full m-0 px-5 py-8">
         <video
           src={figure.video.src}
           poster={figure.video.poster}
           aria-label={figure.alt}
-          className="mx-auto block h-auto w-full max-w-[360px] rounded-[2px]"
+          className="mx-auto block h-auto w-full max-w-[360px]"
           muted
           loop
           playsInline
@@ -161,28 +158,31 @@ const Figure: React.FC<{ figure: CaseStudyFigure }> = ({ figure }) => {
           preload="metadata"
         />
         {figure.caption && (
-          <figcaption className="font-body text-muted-foreground mt-2 text-small text-center">{figure.caption}</figcaption>
+          <figcaption className="font-body text-muted-foreground mt-3 text-small text-center">{figure.caption}</figcaption>
         )}
       </figure>
     );
   }
+  // Images sit in a full-width cell with no outline of their own, shown at
+  // their own size (never stretched, so they stay sharp) and only shrunk to fit.
   return (
-    <figure className={`${wide ? 'marketing-grid' : 'blog-grid'} my-16 md:my-20`}>
+    <figure className="cell-full m-0 px-5 py-8">
       <img
         src={figure.src}
         alt={figure.alt}
-        className={`h-auto rounded-[2px] ${figure.bordered ? 'border border-border' : ''} ${wide ? 'w-full max-w-[80ch] mx-auto' : 'w-full sm:w-4/5'}`}
+        className="block h-auto w-auto max-w-full mx-auto"
       />
       {figure.caption && (
-        <figcaption
-          className={`font-body text-muted-foreground mt-2 ${wide ? 'text-center' : ''} text-small`}
-        >
+        <figcaption className="font-body text-muted-foreground mt-3 text-small text-center">
           {figure.caption}
         </figcaption>
       )}
     </figure>
   );
 };
+
+const sectionTitle = 'm-0 font-heading font-medium text-[1.875rem] leading-tight';
+const para = 'm-0 font-body text-foreground text-[1.0625rem] leading-relaxed max-w-[62ch]';
 
 export const CaseStudyTemplate: React.FC<{
   data: CaseStudyData;
@@ -191,142 +191,144 @@ export const CaseStudyTemplate: React.FC<{
   const figuresAfter = (i: number) =>
     (data.figures || []).filter((f) => f.after === i).map((f, k) => <Figure key={`${i}-${k}`} figure={f} />);
 
+  // Same order as before: hero, title, Role and partners, At a glance,
+  // Context, What we did, Results, Why it mattered to me. The header sits
+  // on the green ground; the body from Context down sits on white.
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15, ease: "easeOut" }}
-      className="bg-white"
     >
-      <div className="w-full">
-        <img
-          src={data.hero.src}
-          alt={data.hero.alt}
-          className={`w-full h-64 md:h-[500px] object-cover ${data.hero.position || ''}`}
-        />
-      </div>
-
-      <div className="w-full bg-secondary">
-        <div className="blog-grid py-12 sm:py-16">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="pill">
-              {data.tag}
-            </span>
-            <span className="font-body text-[#1b1c15] text-label">
-              {data.years}
-            </span>
+      <div className="shell pt-6 pb-12">
+        <div className="cells-flex">
+          <div className="cell-full">
+            <img
+              src={data.hero.src}
+              alt={data.hero.alt}
+              className={`block w-full h-64 md:h-[460px] object-cover ${data.hero.position || ''}`}
+            />
           </div>
-          <h1 className="font-heading text-[#1b1c15] mb-4 text-display">
-            {data.title}
-          </h1>
-          <p className="font-heading text-[#1b1c15] mb-8 text-h3">
-            {data.subtitle}
-          </p>
-          <dl className="space-y-2 font-body text-[#1b1c15] text-body">
+          <div className="cell-main !py-10">
+            <div className="flex items-center gap-4 mb-5">
+              <span className="pill">{data.tag}</span>
+              <span className="text-label text-muted-foreground">{data.years}</span>
+            </div>
+            <h1 className="m-0 mb-4 font-heading font-medium" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', lineHeight: 1.02 }}>
+              {data.title}
+            </h1>
+            <p className="m-0 text-muted-foreground" style={{ fontSize: 'clamp(1.125rem, 1.6vw, 1.375rem)', lineHeight: 1.4 }}>
+              {data.subtitle}
+            </p>
+          </div>
+          <dl className="cell-side m-0 flex flex-col gap-5 text-small leading-relaxed">
             {[{ label: 'Role', value: data.role }, { label: 'Work Partners', value: data.partners }, ...(data.extra || [])].map(
               (row) => (
                 <div key={row.label}>
-                  <dt className="inline font-bold">{row.label}: </dt>
-                  <dd className="inline">{row.value}</dd>
+                  <dt className="cell-label">{row.label}</dt>
+                  <dd className="m-0 mt-1">{row.value}</dd>
                 </div>
               ),
             )}
           </dl>
           {data.glance && (
-            <p className="mt-8 bg-white rounded-[2px] border-l-4 border-primary px-6 py-4 font-body text-[#1b1c15] text-lead">
-              <strong className="block uppercase text-primary mb-1 text-label">At a glance</strong>
-              {data.glance}
-            </p>
+            <div className="cell-full bg-secondary px-5 pt-6 pb-7">
+              <p className="m-0 cell-label">At a glance</p>
+              <p className="m-0 mt-2 max-w-[60ch]" style={{ fontSize: 'clamp(1.1875rem, 1.7vw, 1.4375rem)', lineHeight: 1.45 }}>{data.glance}</p>
+            </div>
           )}
         </div>
       </div>
 
-      {/* Spacing follows the Figma blog's rhythm: 120px from the header to the
-          body (80px on phones), 80px around images and between sections, 40px
-          between moves, and 24px between paragraphs. This is block layout, so
-          the larger margin wins where two meet (an image after a move is 80px,
-          not 120px). */}
-      <div className="w-full pt-20 md:pt-[120px] pb-16 md:pb-20">
-        <section className="blog-grid flex flex-col gap-5 md:gap-6">
-          <h2 className={h2}>Context</h2>
-          {data.context.map((p, i) => (
-            <p key={i} className={body}>
-              {p}
-            </p>
-          ))}
-        </section>
-        {figuresAfter(-1)}
-
-        {data.moves.map((move, i) => (
-          <React.Fragment key={move.title}>
-            <section className={`blog-grid ${i === 0 ? 'mt-16 md:mt-20' : 'mt-10'}`}>
-              {i === 0 && <h2 className={`${h2} mb-6`}>{data.movesHeading || 'What we did'}</h2>}
-              <h3 className="font-heading text-[#1b1c15] text-h3 mb-3">{move.title}</h3>
-              <div className="flex flex-col gap-5 md:gap-6">
-                {move.paragraphs.map((p, k) => (
-                  <p key={k} className={body}>
-                    {p}
-                  </p>
-                ))}
-              </div>
-            </section>
-            {figuresAfter(i)}
-          </React.Fragment>
-        ))}
-
-        <section className="blog-grid flex flex-col gap-5 md:gap-6 mt-16 md:mt-20">
-          <h2 className={h2}>Results</h2>
-          <ul className="list-disc pl-6 space-y-4">
-            {data.results.map((r, i) => (
-              <li key={i} className={body}>
-                {r}
-              </li>
-            ))}
-          </ul>
-          {data.resultsFigure && (
-            <img src={data.resultsFigure.src} alt={data.resultsFigure.alt} className="h-auto w-full max-w-[280px] mt-4" />
-          )}
-        </section>
-
-        <section className="blog-grid mt-16 md:mt-20">
-          <div className="bg-accent border-l-4 border-primary rounded-[2px] p-6 sm:p-8">
-            <h2 className="font-body uppercase text-primary mb-3 text-small">
-              Why it mattered to me
-            </h2>
-            {data.why.map((p, i) => (
-              <p
-                key={i}
-                className="font-heading text-[#1b1c15] mb-2 last:mb-0 text-h3"
-              >
-                {p}
-              </p>
-            ))}
-          </div>
-        </section>
-        {data.videos?.map((v) => (
-          <figure key={v.src} className="blog-grid w-full mt-16 md:mt-20">
-            <div className="relative w-full aspect-video rounded-[2px] overflow-hidden bg-black">
-              <iframe
-                src={v.src}
-                title={v.title}
-                className="absolute inset-0 w-full h-full"
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                allowFullScreen
-              />
+      <div className="band-white">
+        <div className="shell pt-12 pb-16">
+          <section aria-labelledby="context-heading" className="cells-flex">
+            <div className="cell-side">
+              <h2 id="context-heading" className={sectionTitle}>Context</h2>
             </div>
-            {v.caption && (
-              <figcaption className="font-body text-muted-foreground mt-2 text-small">
-                {v.caption}
-              </figcaption>
-            )}
-          </figure>
-        ))}
-      </div>
+            <div className="cell-main flex flex-col gap-4">
+              {data.context.map((p, i) => (
+                <p key={i} className={para}>{p}</p>
+              ))}
+            </div>
+            {figuresAfter(-1)}
+          </section>
 
-      <CaseStudyFooter currentProjectId={data.id} onNavigate={onNavigate} />
+          <section aria-labelledby="moves-heading" className="cells-flex mt-12">
+            <div className="cell-full px-5 py-6">
+              <h2 id="moves-heading" className={sectionTitle}>{data.movesHeading || 'What we did'}</h2>
+            </div>
+            {data.moves.map((move, i) => (
+              <React.Fragment key={move.title}>
+                <div className="cell-side">
+                  <div className="font-heading text-[0.9375rem] text-primary mb-1.5">{String(i + 1).padStart(2, '0')}</div>
+                  <h3 className="m-0 font-heading font-medium text-[1.375rem] leading-snug">{move.title}</h3>
+                </div>
+                <div className="cell-main flex flex-col gap-4">
+                  {move.paragraphs.map((p, k) => (
+                    <p key={k} className={para}>{p}</p>
+                  ))}
+                </div>
+                {figuresAfter(i)}
+              </React.Fragment>
+            ))}
+          </section>
+
+          <section aria-labelledby="results-heading" className="cells-flex mt-12">
+            <div className="cell-side">
+              <h2 id="results-heading" className={sectionTitle}>Results</h2>
+              {data.resultsFigure && (
+                <img src={data.resultsFigure.src} alt={data.resultsFigure.alt} className="block h-auto w-full max-w-[200px] mt-6" />
+              )}
+            </div>
+            <ol className="cell-main !pt-2.5 m-0 list-none">
+              {data.results.map((r, i) => (
+                <li key={i} className={`flex gap-4 py-3.5 ${i ? 'border-t border-border' : ''}`}>
+                  <span className="font-heading text-primary min-w-6" aria-hidden="true">{i + 1}</span>
+                  <p className={para}>{r}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section aria-labelledby="why-heading" className="on-dark band-ink cells-flex mt-12">
+            <div className="cell-side !py-7">
+              <h2 id="why-heading" className="m-0 font-body font-normal text-label uppercase tracking-[0.08em]">Why it mattered to me</h2>
+            </div>
+            <div className="cell-main !pt-7 !pb-9 flex flex-col gap-3">
+              {data.why.map((p, i) => (
+                <p key={i} className="m-0 font-heading max-w-[40ch]" style={{ fontSize: 'clamp(1.375rem, 2.1vw, 1.875rem)', lineHeight: 1.35 }}>{p}</p>
+              ))}
+            </div>
+          </section>
+
+          {data.videos && data.videos.length > 0 && (
+            <div className="cells-flex mt-12">
+              {data.videos.map((v) => (
+                <figure key={v.src} className="cell-full m-0 px-5 py-8">
+                  <div className="relative w-full max-w-[65rem] mx-auto aspect-video overflow-hidden bg-black">
+                    <iframe
+                      src={v.src}
+                      title={v.title}
+                      className="absolute inset-0 w-full h-full"
+                      loading="lazy"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                      allowFullScreen
+                    />
+                  </div>
+                  {v.caption && (
+                    <figcaption className="font-body text-muted-foreground mt-3 text-small max-w-[65rem] mx-auto">{v.caption}</figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          )}
+
+          <CaseStudyFooter currentProjectId={data.id} onNavigate={onNavigate} />
+        </div>
+      </div>
     </motion.div>
   );
 };
