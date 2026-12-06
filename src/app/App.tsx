@@ -46,6 +46,7 @@ import researchCardImage from "../assets/jstor-research-card.jpg";
 import onePlatformImage from "figma:asset/40bf45078ad84575a1178136d73d285002fdf9bc.webp";
 import razrHeroImage from "figma:asset/a9d3a2304cfdb51608b897fa52985cf480028150.png";
 import grubhubImage from "figma:asset/e1e956d921c735f672569fc508b766a5bbeb7877.webp";
+import portraitImage from "../assets/elisa-portrait.jpg";
 
 const PortfolioWireframes = () => {
   // The 404.html fallback sends unknown paths here as "/?/path".
@@ -389,9 +390,9 @@ const PortfolioWireframes = () => {
   const Navigation = () => (
     <header
       id="site-nav"
-      className="border-b border-border bg-white sticky top-0 z-50"
+      className="border-b border-border bg-background sticky top-0 z-50"
     >
-      <div className="max-w-7xl mx-auto px-6 py-4">
+      <div className="shell py-4">
         <div className="flex items-center justify-between">
           <div className="min-w-[200px]">
             <motion.div
@@ -409,7 +410,7 @@ const PortfolioWireframes = () => {
                   : "none",
               }}
             >
-              <div className="font-heading font-normal text-foreground text-h3 uppercase tracking-caps">
+              <div className="font-heading font-medium text-foreground text-title">
                 Elisa Vargas
               </div>
               <div className="font-body font-medium text-muted-foreground text-small">
@@ -426,7 +427,7 @@ const PortfolioWireframes = () => {
                 href={pathFor(page.id, null)}
                 aria-current={activePage === page.id ? "page" : undefined}
                 onClick={(e) => goToPage(e, page.id)}
-                className={`relative font-body text-body font-medium transition-colors duration-150 ${
+                className={`relative font-body text-label uppercase tracking-[0.08em] font-medium transition-colors duration-150 ${
                   activePage === page.id
                     ? "text-primary"
                     : "text-foreground hover:text-primary"
@@ -452,7 +453,7 @@ const PortfolioWireframes = () => {
               href="https://linkedin.com/in/elisavargas/"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-3 py-2 font-body font-medium border border-border rounded-[2px] hover:bg-muted transition-colors text-small"
+              className="flex items-center gap-2 px-3 py-2 font-body font-medium border border-border hover:bg-secondary transition-colors text-small"
             >
               <LinkedinFilled size={16} />
               LinkedIn
@@ -516,6 +517,35 @@ const PortfolioWireframes = () => {
     setActiveCaseStudy(null);
   };
 
+  // Plain clicks stay in the app; modified clicks open a new tab as usual.
+  const caseLink = (id: string) => ({
+    href: caseStudyPath(id),
+    onClick: (e: React.MouseEvent) => {
+      if (!isPlainClick(e)) return;
+      e.preventDefault();
+      handleCaseStudyClick(id);
+    },
+  });
+  const pageLink = (page: string) => ({
+    href: pathFor(page, null),
+    onClick: (e: React.MouseEvent) => goToPage(e, page),
+  });
+  const leadershipLink = (id: string) => ({
+    href: `/leadership#${id}`,
+    onClick: (e: React.MouseEvent) => {
+      if (!isPlainClick(e)) return;
+      e.preventDefault();
+      navigateToLeadershipSection(id);
+    },
+  });
+
+  // The name is set letter by letter in a 6 x 2 grid. The sixth cell holds
+  // the portrait; one letter sits on olive and two are italic for rhythm.
+  const nameCells: { ch?: string; italic?: boolean; olive?: boolean }[] = [
+    { ch: "E" }, { ch: "L" }, { ch: "I", italic: true }, { ch: "S" }, { ch: "A" }, {},
+    { ch: "V" }, { ch: "A" }, { ch: "R", italic: true }, { ch: "G", olive: true }, { ch: "A" }, { ch: "S" },
+  ];
+
   const HomePage = () => (
     <motion.div
       initial="initial"
@@ -524,360 +554,147 @@ const PortfolioWireframes = () => {
       variants={pageVariants}
       transition={pageTransition}
     >
-      {/* Hero Section */}
-      <div
-        ref={heroSectionRef}
-        className="bg-white border-b border-border"
-      >
-        <div className="marketing-grid py-12 sm:py-16 lg:py-20 text-center">
-          <div className="max-w-[75ch] mx-auto">
-            <h1 className="mb-4 font-heading font-normal text-foreground text-display uppercase tracking-caps">
-              Elisa Vargas
-            </h1>
-            <p className="font-body text-foreground mb-4 text-lead">
-              Design leader for AI search and products people use in the real world.
-            </p>
-            <p className="font-body text-foreground mb-4 max-w-[60ch] mx-auto text-body">
-              I <a
-                href={caseStudyPath("ethical-ai")}
-                className="underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
-                onClick={(e: React.MouseEvent) => {
-                  if (!isPlainClick(e)) return;
-                  e.preventDefault();
-                  handleCaseStudyClick("ethical-ai");
-                }}
-              >
-                set direction from research
-              </a>, <a
-                href={caseStudyPath("razr-foldable")}
-                className="underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
-                onClick={(e: React.MouseEvent) => {
-                  if (!isPlainClick(e)) return;
-                  e.preventDefault();
-                  handleCaseStudyClick("razr-foldable");
-                }}
-              >
-                connect the people who need to agree
-              </a>, and <a
-                href={caseStudyPath("ai-library")}
-                className="underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
-                onClick={(e: React.MouseEvent) => {
-                  if (!isPlainClick(e)) return;
-                  e.preventDefault();
-                  handleCaseStudyClick("ai-library");
-                }}
-              >
-                get stalled work moving
-              </a>.
-            </p>
-            <p className="font-body font-medium text-muted-foreground mb-8 text-body">
-              Director, Product Design, JSTOR (ITHAKA)
-              <br />
-              Previously: Grubhub · Global UX Director, Motorola
-            </p>
-          </div>
-
-          {/* Stats Bar - Responsive */}
-          <motion.div
-            className="bg-secondary border border-secondary rounded-[2px] p-4 sm:p-6 lg:p-7 max-w-4xl mx-auto mb-8"
-          >
-            {/* Four scope numbers, each with a plain line saying what it means */}
-            <motion.div
-              className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-6 sm:gap-6 text-center"
-            >
-              {[
-                { value: "20+", label: "Years in design", detail: "Leading teams since 2006" },
-                { value: "33", label: "Designers led", detail: "6 studios in the US, Brazil and China" },
-                { value: "111M+", label: "People a year", detail: "Use the JSTOR products my team designs" },
-                { value: "~1B", label: "Devices my work touched", detail: "Motorola, 2002–2020, from research to design leadership" },
-              ].map((stat) => (
-                <motion.div
-                  key={stat.label}
-                  className="flex flex-col gap-1"
+      <div className="shell pb-16 pt-6">
+        {/* Hero: the modular name */}
+        <div ref={heroSectionRef}>
+          <h1 aria-label="Elisa Vargas" className="cells grid-cols-6 m-0 font-normal">
+            {nameCells.map((c, i) =>
+              c.ch ? (
+                <span
+                  key={i}
+                  aria-hidden="true"
+                  className={`aspect-square flex items-center justify-center font-heading font-medium leading-none ${c.italic ? "italic" : ""} ${c.olive ? "bg-primary text-background" : ""}`}
+                  style={{ fontSize: "clamp(2.5rem, 11vw, 10.5rem)" }}
                 >
-                  <div className="font-heading text-stat text-primary">
-                    {stat.value}
-                  </div>
-                  <div className="text-sm font-medium text-primary tracking-wide">
-                    {stat.label}
-                  </div>
-                  <div className="text-xs text-foreground">
-                    {stat.detail}
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </motion.div>
+                  {c.ch}
+                </span>
+              ) : (
+                <span key={i} aria-hidden="true" className="aspect-square relative overflow-hidden flex items-end p-[clamp(0.5rem,1.2vw,1.125rem)] bg-secondary">
+                  <img src={portraitImage} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                  <span className="relative bg-background px-2 py-1 font-body uppercase leading-snug tracking-[0.08em]" style={{ fontSize: "clamp(0.5625rem, 0.9vw, 0.75rem)" }}>
+                    Design<br />leader
+                  </span>
+                </span>
+              ),
+            )}
+          </h1>
 
-          {/* Grid with equal columns keeps both buttons as wide as the wider one,
-              side by side or stacked. */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-fit mx-auto">
-            <motion.a
-              href={pathFor("work", null)}
-              onClick={(e: React.MouseEvent) => goToPage(e, "work")}
-              className="btn btn-primary w-full"
-            >
-              View Case Studies
-            </motion.a>
-            <motion.a
-              href={pathFor("leadership", null)}
-              onClick={(e: React.MouseEvent) => goToPage(e, "leadership")}
-              className="btn btn-tint w-full"
-            >
-              Leadership Approach
-            </motion.a>
+          <div className="cells grid-cols-1 md:grid-cols-3 border-t-0">
+            <div className="md:col-span-2 px-5 py-6">
+              <p className="m-0 max-w-[34ch] font-body" style={{ fontSize: "clamp(1.25rem, 1.9vw, 1.625rem)", lineHeight: 1.35 }}>
+                Design leader for AI search and products people use in the real world. I{" "}
+                <a {...caseLink("ethical-ai")}>set direction from research</a>,{" "}
+                <a {...caseLink("razr-foldable")}>connect the people who need to agree</a>, and{" "}
+                <a {...caseLink("ai-library")}>get stalled work moving</a>.
+              </p>
+            </div>
+            <div className="px-5 py-6 text-small leading-relaxed">
+              Director, Product Design
+              <br />
+              JSTOR (ITHAKA)
+              <br />
+              <span className="text-muted-foreground">Previously Grubhub · Global UX Director, Motorola</span>
+            </div>
           </div>
-        </div>
-      </div>
 
-      {/* Featured Work */}
-      <div className="bg-surface-variant">
-        <div className="marketing-grid py-16">
-          <motion.h2
-            className="text-center mb-12 font-heading font-normal text-foreground text-h2 uppercase tracking-caps"
-          >
-            Work I’m Proudest Of
-          </motion.h2>
-          {/* The lead project gets a wide card of its own; the next two sit below it.
-              Different sizes tell the reader where to start. */}
-          <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+          {/* Four scope numbers, each with a plain line saying what it means */}
+          <div className="cells grid-cols-2 lg:grid-cols-4 border-t-0">
             {[
-              {
-                title: "AI That Shows Its Sources",
-                subtitle: "The JSTOR Research Tool: AI answers linked to the passage they came from",
-                metric: "~11,400 institutions",
-                company: "JSTOR",
-                id: "ethical-ai",
-                image: researchCardImage,
-              },
-              {
-                title: "Restaurants Own Their Orders",
-                subtitle: "Grubhub Direct: commission-free ordering for local restaurants",
-                metric: "Nearly 20x orders with Google Business Profile",
-                company: "Grubhub",
-                id: "grubhub-direct",
-                image: grubhubImage,
-                // Show the top of the dashboard; crop from the bottom.
-                position: "object-top",
-                // The screenshot has a transparent background; a cream fill sets it off from the white card.
-                imageBg: "bg-secondary",
-              },
-              {
-                title: "Bringing Back the RAZR",
-                subtitle: "The Android RAZR: the classic flip phone, back as a foldable",
-                metric: "Shaped Google's foldable cover-screen patterns",
-                company: "Motorola",
-                id: "razr-foldable",
-                image: razrHeroImage,
-              },
-            ].map((project, i) => {
-              const lead = i === 0;
-              return (
-              <motion.a
-                key={project.id}
-                href={caseStudyPath(project.id)}
-                onClick={(e: React.MouseEvent) => {
-                  if (!isPlainClick(e)) return;
-                  e.preventDefault();
-                  handleCaseStudyClick(project.id);
-                }}
-                className={`group bg-white border border-border rounded-[2px] overflow-hidden hover:border-primary transition-colors duration-150 cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-primary ${lead ? "md:col-span-2 md:grid md:grid-cols-[3fr_2fr]" : "block"}`}
-              >
-                <div className={`overflow-hidden ${lead ? "h-56 md:h-full md:min-h-[18rem]" : "h-48"} ${"imageBg" in project ? project.imageBg : ""}`}>
-                  <img
-                    src={project.image || heroImage}
-                    alt=""
-                    className={`w-full h-full object-cover ${"position" in project ? project.position : "object-center"}`}
-                  />
-                </div>
-                <div className={lead ? "p-6 md:p-8 flex flex-col justify-center" : "p-6"}>
-                  <div className="text-xs text-primary mb-2">
-                    {project.company}
-                  </div>
-                  <div className="text-xl mb-2">
-                    {project.title}
-                  </div>
-                  <div className="text-foreground mb-4 text-sm">
-                    {project.subtitle}
-                  </div>
-                  <div className="text-primary flex items-center gap-1 text-sm">
-                    {project.metric}
-                    <span aria-hidden="true" className="inline-block transition-transform duration-150 group-hover:translate-x-0.5">→</span>
-                  </div>
-                </div>
-              </motion.a>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-
-      {/* Impact Highlight */}
-      <div className="on-dark bg-primary border-t border-ring border-b border-ring">
-        <div className="marketing-grid py-16 text-center">
-          <h2 className="mb-12 text-white font-heading font-normal text-h2 uppercase tracking-caps">
-            Results
-          </h2>
-          {/* Outcomes my teams drove, each explained in a case study or on Leadership */}
-          <div className="grid md:grid-cols-3 gap-12">
-            {[
-              {
-                value: "52% vs 39%",
-                label: "AI-assisted search",
-                detail: "JSTOR Dynamic Search queries that led people to content, versus keyword search",
-              },
-              {
-                value: "+80%",
-                label: "Primary source use",
-                detail: "Year over year, after my team moved JSTOR recommendations inline and above the fold",
-              },
-              {
-                value: "Top 1%",
-                label: "Accessibility",
-                detail: "JSTOR in the WebAIM Million, with a 98% drop in accessibility errors",
-              },
-            ].map((r) => (
-              <div key={r.label} className="flex flex-col gap-2 items-center">
-                <p className="font-heading font-normal text-white mb-2 text-stat">
-                  {r.value}
-                </p>
-                <p className="font-body font-normal text-primary-foreground text-body">
-                  {r.label}
-                </p>
-                <p className="font-body font-normal text-white mt-2 text-small">
-                  {r.detail}
-                </p>
+              { value: "20+", label: "Years in design", detail: "Leading teams since 2006" },
+              { value: "33", label: "Designers led", detail: "6 studios in the US, Brazil and China" },
+              { value: "111M+", label: "People a year", detail: "Use the JSTOR products my team designs" },
+              { value: "~1B", label: "Devices my work touched", detail: "Motorola, 2002–2020, from research to design leadership" },
+            ].map((stat) => (
+              <div key={stat.label} className="p-5">
+                <div className="font-heading text-stat">{stat.value}</div>
+                <div className="text-small font-medium mt-2">{stat.label}</div>
+                <div className="text-label text-muted-foreground mt-1">{stat.detail}</div>
               </div>
             ))}
           </div>
-          <motion.a
-            href={pathFor("impact", null)}
-              onClick={(e: React.MouseEvent) => goToPage(e, "impact")}
-            className="btn btn-tint mt-12"
-          >
-            View All Results
-          </motion.a>
         </div>
-      </div>
 
-      {/* Leadership Teaser */}
-      <div className="bg-surface-variant">
-        <div className="marketing-grid py-16">
-          <h2 className="text-center mb-8 font-heading font-normal text-foreground text-h2 uppercase tracking-caps">
-            How I Lead
-          </h2>
-          <div
-            className="bg-white border border-border rounded-[2px] p-8 mb-8 max-w-[75ch] mx-auto"
-          >
-            <div className="mb-6">
-              <span className="font-body text-foreground text-body">
-                How I hire, grow and run design teams, and what
-                partners say about working with me.
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
-              {LEADERSHIP_SECTIONS.map((section) => (
-                <a
-                  key={section.id}
-                  href={`/leadership#${section.id}`}
-                  className="font-body text-primary hover:underline cursor-pointer text-body"
-                  onClick={(e) => {
-                    if (!isPlainClick(e)) return;
-                    e.preventDefault();
-                    navigateToLeadershipSection(section.id);
-                  }}
-                >
-                  {"→"} {section.label}
-                </a>
-              ))}
-            </div>
-          </div>
-          <div className="text-center">
-            <motion.a
-              href={pathFor("leadership", null)}
-              onClick={(e: React.MouseEvent) => goToPage(e, "leadership")}
-              className="btn btn-primary"
-            >
-              Read Full Leadership Philosophy
-            </motion.a>
-          </div>
+        {/* Featured work: image cards in the same grid */}
+        <div className="cells grid-cols-1 md:grid-cols-3 border-t-0">
+          {[
+            { id: "ethical-ai", company: "JSTOR", years: "2023–26", title: "AI That Shows Its Sources", image: researchCardImage, position: "object-center", bg: "" },
+            { id: "grubhub-direct", company: "Grubhub", years: "2020–21", title: "Restaurants Own Their Orders", image: grubhubImage, position: "object-top", bg: "bg-surface-variant" },
+            { id: "razr-foldable", company: "Motorola", years: "2016–20", title: "Bringing Back the RAZR", image: razrHeroImage, position: "object-center", bg: "" },
+          ].map((p) => (
+            <a key={p.id} {...caseLink(p.id)} className="group flex flex-col gap-4 p-5 no-underline text-foreground hover:bg-secondary transition-colors">
+              <img src={p.image} alt="" className={`w-full aspect-[16/10] object-cover ${p.position} ${p.bg}`} />
+              <span className="cell-label">{p.company} · {p.years}</span>
+              <span className="font-heading group-hover:text-primary" style={{ fontSize: "clamp(1.375rem, 2vw, 1.875rem)", lineHeight: 1.15 }}>{p.title}</span>
+            </a>
+          ))}
         </div>
-      </div>
 
-      {/* What I'm Looking For */}
-      <div className="max-w-5xl mx-auto px-6 py-16">
-        <h2 className="text-center mb-8 font-heading font-normal text-foreground text-h2 uppercase tracking-caps">
-          What I&rsquo;m Looking For
-        </h2>
-        <div className="bg-secondary border border-border rounded-[2px] p-8 text-center">
-          <div className="text-foreground leading-relaxed max-w-3xl mx-auto">
-            Director and Senior Director design leadership roles in AI, search and consumer platforms, where grounded AI, recommendations and assistive experiences help people find what matters and act on it, online and in the real world.
-          </div>
+        <div className="cells grid-cols-1 md:grid-cols-2 border-t-0">
+          <a {...pageLink("work")} className="cell-link">View case studies<span aria-hidden="true">→</span></a>
+          <a {...pageLink("leadership")} className="cell-link">Leadership approach<span aria-hidden="true">→</span></a>
         </div>
-      </div>
 
-      {/* Testimonials */}
-      <div className="bg-secondary border-t border-secondary">
-        <div className="max-w-5xl mx-auto px-6 py-16">
-          <h2 className="text-center mb-12 font-heading font-normal text-foreground text-h2 uppercase tracking-caps">
-            What Partners Say
-          </h2>
-          {/* One Strategic and one Catalyst quote; Leadership shows all five. */}
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
-            <div
-              className="bg-white border border-border rounded-[2px] px-8 py-6 flex flex-col gap-3"
-            >
-              <div className="flex items-start">
-                <span className="pill">Strategic</span>
-              </div>
-              <div>
-                <p className="font-heading font-normal italic text-muted-foreground text-quote">
-                  &ldquo;Her knowledge and ability to balance business and customer needs are impressive. Her rational and decision-making process is clear, there is no guesswork with her.&rdquo;
-                </p>
-              </div>
-              <div>
-                <p className="font-body font-normal text-muted-foreground text-small">
-                  — Product/Engineering Partner, Linkage Institute, Advancing Women Leaders 360 Assessment, 2019
-                </p>
-              </div>
+        {/* Results on the olive band */}
+        <section aria-labelledby="results-heading" className="on-dark band-olive cells grid-cols-1 md:grid-cols-3 mt-12">
+          <h2 id="results-heading" className="col-span-full m-0 px-5 pt-10 pb-3 font-body font-normal text-label uppercase tracking-[0.08em]">Results</h2>
+          {[
+            { value: "52% vs 39%", label: "AI-assisted search", detail: "JSTOR Dynamic Search queries that led people to content, versus keyword search" },
+            { value: "+80%", label: "Primary source use", detail: "Year over year, after my team moved JSTOR recommendations inline and above the fold" },
+            { value: "Top 1%", label: "Accessibility", detail: "JSTOR in the WebAIM Million, with a 98% drop in accessibility errors" },
+          ].map((r) => (
+            <div key={r.label} className="px-5 pt-6 pb-8">
+              <p className="m-0 font-heading text-stat">{r.value}</p>
+              <p className="m-0 mt-3 text-body">{r.label}</p>
+              <p className="m-0 mt-1 text-small text-[#dce2cc]">{r.detail}</p>
             </div>
-            <div
-              className="bg-white border border-border rounded-[2px] px-8 py-6 flex flex-col gap-3"
-            >
-              <div className="flex items-start">
-                <span className="pill">Catalyst</span>
-              </div>
-              <div>
-                <p className="font-heading font-normal italic text-muted-foreground text-quote">
-                  &ldquo;Elisa&rsquo;s super power is her ability to move ideas forward and help teams hone in on the best solution when we get stuck. She does this working iteratively and collaboratively.&rdquo;
-                </p>
-              </div>
-              <div>
-                <p className="font-body font-normal text-muted-foreground text-small">
-                  — Peer/Partner, Leadership Circle Profile assessment, 2024
-                </p>
-              </div>
-            </div>
+          ))}
+          <a {...pageLink("impact")} className="cell-link col-span-full !text-background hover:!bg-[#4a5a1f]">View all results<span aria-hidden="true">→</span></a>
+        </section>
+
+        {/* Leadership teaser */}
+        <section aria-labelledby="lead-heading" className="cells grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-12">
+          <h2 id="lead-heading" className="col-span-full m-0 px-5 pt-10 pb-3 cell-label font-normal">How I lead</h2>
+          <div className="col-span-full px-5 pt-5 pb-7">
+            <p className="m-0 max-w-[40ch]" style={{ fontSize: "clamp(1.25rem, 1.9vw, 1.625rem)", lineHeight: 1.35 }}>
+              How I hire, grow and run design teams, and what partners say about working with me.
+            </p>
           </div>
-          <div className="text-center">
-            <motion.a
-              href="/leadership#partners-say"
-              onClick={(e: React.MouseEvent) => {
-                if (!isPlainClick(e)) return;
-                e.preventDefault();
-                navigateToLeadershipSection("partners-say");
-              }}
-              className="btn btn-white"
-            >
-              Read All Testimonials
-            </motion.a>
+          {LEADERSHIP_SECTIONS.map((section) => (
+            <a key={section.id} {...leadershipLink(section.id)} className="cell-link">
+              {section.label}<span aria-hidden="true">→</span>
+            </a>
+          ))}
+          <a {...pageLink("leadership")} className="cell-link col-span-full !text-primary">Read full leadership philosophy<span aria-hidden="true">→</span></a>
+        </section>
+
+        {/* What I'm looking for */}
+        <section aria-labelledby="looking-heading" className="cells mt-12">
+          <h2 id="looking-heading" className="m-0 px-5 pt-10 pb-3 cell-label font-normal">What I&rsquo;m looking for</h2>
+          <div className="px-5 pt-5 pb-8">
+            <p className="m-0 max-w-[56ch]" style={{ fontSize: "clamp(1.125rem, 1.6vw, 1.375rem)", lineHeight: 1.45 }}>
+              Director and Senior Director design leadership roles in AI, search and consumer platforms, where grounded AI, recommendations and assistive experiences help people find what matters and act on it, online and in the real world.
+            </p>
           </div>
-        </div>
+        </section>
+
+        {/* Testimonials: one Strategic and one Catalyst quote; Leadership shows all five. */}
+        <section aria-labelledby="partners-heading" className="cells grid-cols-1 md:grid-cols-2 mt-12">
+          <h2 id="partners-heading" className="col-span-full m-0 px-5 pt-10 pb-3 cell-label font-normal">What partners say</h2>
+          {[
+            { pill: "Strategic", text: "Her knowledge and ability to balance business and customer needs are impressive. Her rational and decision-making process is clear, there is no guesswork with her.", who: "Product/Engineering Partner, Linkage Institute, Advancing Women Leaders 360 Assessment, 2019" },
+            { pill: "Catalyst", text: "Elisa’s super power is her ability to move ideas forward and help teams hone in on the best solution when we get stuck. She does this working iteratively and collaboratively.", who: "Peer/Partner, Leadership Circle Profile assessment, 2024" },
+          ].map((q) => (
+            <figure key={q.pill} className="m-0 flex flex-col gap-5 px-5 pt-6 pb-7">
+              <span className="pill">{q.pill}</span>
+              <blockquote className="m-0 font-heading italic text-quote-lg">&ldquo;{q.text}&rdquo;</blockquote>
+              <figcaption className="text-small text-muted-foreground">{q.who}</figcaption>
+            </figure>
+          ))}
+          <a {...leadershipLink("partners-say")} className="cell-link col-span-full !text-primary">Read all testimonials<span aria-hidden="true">→</span></a>
+        </section>
       </div>
     </motion.div>
   );
-
   const WorkPage = () => {
     // Render case study if one is selected
     let caseStudyComponent = null;

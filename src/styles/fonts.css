@@ -1,11 +1,11 @@
 /* Fonts are self-hosted from npm (@fontsource), not loaded from Google Fonts.
    To add or drop a weight, add or remove a line here.
-   To change which font the site uses, edit the tokens in globals.css. */
-@import '@fontsource/eb-garamond/400.css';
-@import '@fontsource/eb-garamond/400-italic.css';
-@import '@fontsource/eb-garamond/500.css';
-@import '@fontsource/eb-garamond/600.css';
-@import '@fontsource/spline-sans/400.css';
-@import '@fontsource/spline-sans/500.css';
-@import '@fontsource/spline-sans/600.css';
-@import '@fontsource/spline-sans/700.css';
+   To change which font the site uses, edit the tokens in globals.css.
+   Bodoni Moda: the name, headings and quotes. Instrument Sans: everything else. */
+@import '@fontsource/bodoni-moda/400.css';
+@import '@fontsource/bodoni-moda/400-italic.css';
+@import '@fontsource/bodoni-moda/500.css';
+@import '@fontsource/bodoni-moda/500-italic.css';
+@import '@fontsource/instrument-sans/400.css';
+@import '@fontsource/instrument-sans/500.css';
+@import '@fontsource/instrument-sans/600.css';

@@ -4,8 +4,8 @@
    Tailwind turns these into the font-heading and font-body classes,
    and plain CSS can use var(--font-heading) and var(--font-body). */
 @theme {
-  --font-heading: 'EB Garamond', Georgia, serif;
-  --font-body: 'Spline Sans', system-ui, sans-serif;
+  --font-heading: 'Bodoni Moda', Didot, Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
 
   /* Type scale. Each token sets size and line height together.
      Tailwind turns them into text-display, text-stat and so on.
@@ -146,23 +146,23 @@
   --measure-marketing: 1440px;
   
   /* Color System - Updated to match Figma design */
-  --background: #ffffff;
-  --foreground: #1b1c15;
+  --background: #edf0e4; /* pale green ground */
+  --foreground: #16160f;
   --card: #ffffff;
   --card-foreground: #1b1c15;
   --popover: #ffffff;
   --popover-foreground: #1b1c15;
   --primary: #546524;
   --primary-foreground: #ffffff;
-  --secondary: #e3e4d3;
+  --secondary: #d5dac8; /* sage cell */
   --secondary-foreground: #546524;
   --muted: #f5f5f0;
-  --muted-foreground: #4a5565;
-  --accent: #e3e4d3;
+  --muted-foreground: #3f3f36;
+  --accent: #d5dac8;
   --accent-foreground: #546524;
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
-  --border: #c6c8b8;
+  --border: #c3c9b6; /* hairline grid */
   --input: transparent;
   --input-background: #f3f3f5;
   --switch-background: #cbced4;
@@ -174,7 +174,7 @@
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
+  --radius: 0px;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: #030213;

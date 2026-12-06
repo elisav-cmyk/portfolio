@@ -52,10 +52,10 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       e.preventDefault();
       onCaseStudyClick(caseStudyId);
     }}
-    className="group bg-card rounded-[2px] border border-border overflow-hidden flex flex-col cursor-pointer hover:border-primary transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-primary"
+    className="group flex flex-col gap-4 p-5 no-underline cursor-pointer hover:bg-secondary transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-primary"
   >
     {/* Image */}
-    <div className={`h-[192px] overflow-hidden ${imageBg || ""}`}>
+    <div className={`aspect-[16/10] overflow-hidden ${imageBg || ""}`}>
       <img
         src={image}
         alt=""
@@ -64,7 +64,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     </div>
 
     {/* Content */}
-    <div className="p-6 flex flex-col gap-3">
+    <div className="flex flex-col gap-3">
       {/* Tag and Year */}
       <div className="flex items-center justify-between">
         <span className="pill">{tag}</span>
@@ -74,7 +74,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       </div>
 
       {/* Title */}
-      <h2 className="font-body font-medium text-foreground text-title">
+      <h2 className="m-0 font-heading font-medium text-foreground text-[1.5rem] leading-tight group-hover:text-primary">
         {title}
       </h2>
 
@@ -86,7 +86,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
       {/* View Case Study Link */}
       <div className="flex items-center justify-between w-full">
         <span className="font-body text-primary group-hover:underline text-small">
-          View Case Study
+          View case study
         </span>
         <ChevronRight className="text-primary transition-transform duration-150 group-hover:translate-x-0.5" size={16} aria-hidden="true" />
       </div>
@@ -112,10 +112,10 @@ const ProjectRow: React.FC<ProjectCardProps> = ({
       e.preventDefault();
       onCaseStudyClick(caseStudyId);
     }}
-    className="group grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-1 py-4 border-t border-border last:border-b hover:bg-secondary/40 transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-primary"
+    className="group grid grid-cols-[1fr_auto] items-start gap-x-4 gap-y-1 px-5 py-4 no-underline hover:bg-secondary transition-colors duration-150 focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-primary"
   >
     {/* Row 1: title and pill always share a line; a long title wraps beside the pill. */}
-    <h2 className="font-body font-medium text-foreground text-title min-w-0">{title}</h2>
+    <h2 className="m-0 font-heading font-medium text-foreground text-[1.375rem] leading-snug min-w-0 group-hover:text-primary">{title}</h2>
     <span className="pill shrink-0">{tag}</span>
     {/* Row 2: the year and chevron are kept together so the chevron never wraps alone. */}
     <p className="col-span-2 font-body text-muted-foreground text-small">
@@ -253,31 +253,35 @@ export const WorkPageContent: React.FC<WorkPageProps> = ({
   const additionalProjects = orderedProjects.slice(3, 6);
   const listedProjects = orderedProjects.slice(6);
 
+  // Green header with the page title; the projects sit on white below it.
   return (
     <motion.div
-      className="bg-background marketing-grid"
       initial="initial"
       animate="animate"
       exit="exit"
       variants={pageVariants}
       transition={pageTransition}
     >
-      <div className="py-16 max-w-(--page-width) mx-auto">
-        {/* Header */}
-        <div className="mb-12 max-w-[75ch]">
-          <h1 className="mb-2 font-heading text-foreground text-display uppercase tracking-caps">
-            Work
-          </h1>
-          <p className="font-body text-muted-foreground text-lead">
-            Nine projects across JSTOR, Grubhub and Motorola. Each opens with one line on what my team did and what changed.
-          </p>
+      <div className="shell pt-6 pb-12">
+        <div className="cells grid-cols-1 md:grid-cols-3">
+          <div className="md:col-span-2 px-5 pt-10 pb-8">
+            <h1 className="m-0 font-heading font-medium" style={{ fontSize: "clamp(3rem, 7vw, 6rem)", lineHeight: 1 }}>
+              Work
+            </h1>
+          </div>
+          <div className="px-5 pt-10 pb-8 flex items-end">
+            <p className="m-0 font-body text-muted-foreground text-lead">
+              Nine projects across JSTOR, Grubhub and Motorola. Each opens with one line on what my team did and what changed.
+            </p>
+          </div>
         </div>
+      </div>
 
-        <div onKeyDown={handleGridKeys}>
-        {/* Featured Projects */}
-        <div className="mb-8">
-          <div className="grid md:grid-cols-3 gap-8">
-            {featuredProjects.map((project, index) => (
+      <div className="band-white">
+        <div className="shell pt-12 pb-16" onKeyDown={handleGridKeys}>
+          {/* Featured and additional projects: six cards, three a row */}
+          <div className="cells grid-cols-1 md:grid-cols-3">
+            {[...featuredProjects, ...additionalProjects].map((project) => (
               <ProjectCard
                 key={project.caseStudyId}
                 {...project}
@@ -285,27 +289,10 @@ export const WorkPageContent: React.FC<WorkPageProps> = ({
               />
             ))}
           </div>
-        </div>
 
-        {/* Additional Projects */}
-        <div>
-          <div className="grid md:grid-cols-3 gap-8">
-            {additionalProjects.map((project, index) => (
-              <ProjectCard
-                key={project.caseStudyId}
-                {...project}
-                onCaseStudyClick={onCaseStudyClick}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* More projects, as a compact list */}
-        <div className="mt-16">
-          <p className="mb-2 font-body font-medium text-muted-foreground text-label uppercase tracking-caps">
-            More projects
-          </p>
-          <div>
+          {/* More projects, as a compact list */}
+          <div className="cells grid-cols-1 mt-12">
+            <p className="m-0 px-5 pt-8 pb-3 cell-label">More projects</p>
             {listedProjects.map((project) => (
               <ProjectRow
                 key={project.caseStudyId}
@@ -314,7 +301,6 @@ export const WorkPageContent: React.FC<WorkPageProps> = ({
               />
             ))}
           </div>
-        </div>
         </div>
       </div>
     </motion.div>

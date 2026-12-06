@@ -33,15 +33,15 @@ export const CaseStudyNav: React.FC<CaseStudyNavProps> = ({ currentProjectId, on
   };
 
   const linkClass =
-    "flex items-center gap-2 min-w-0 py-1 text-primary hover:text-primary/80 transition-colors rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+    "flex items-center gap-2 min-w-0 py-1 text-foreground hover:text-primary transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
   return (
     <nav
       aria-label="Case studies"
-      className="sticky z-40 bg-white/95 backdrop-blur border-b border-border"
+      className="sticky z-40 bg-background/95 backdrop-blur border-b border-border"
       style={{ top }}
     >
-      <div className="blog-grid py-3 flex items-center justify-between gap-6 font-body text-small">
+      <div className="shell py-3 flex items-center justify-between gap-6 font-body text-small">
         <a href={caseStudyPath(previous.id)} onClick={go(previous.id)} className={linkClass}>
           <ChevronLeft size={18} className="shrink-0" aria-hidden="true" />
           <span className="text-muted-foreground shrink-0">Previous</span>

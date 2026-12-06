@@ -1,5 +1,4 @@
 import React from 'react';
-import { ChevronRight, ChevronLeft } from 'lucide-react';
 import { caseStudyPath, isPlainClick, neighbors } from '../data/caseStudies';
 
 interface CaseStudyFooterProps {
@@ -7,6 +6,7 @@ interface CaseStudyFooterProps {
   onNavigate?: (caseStudyId: string) => void;
 }
 
+// Previous and next case studies as two cells of the modular grid.
 export const CaseStudyFooter: React.FC<CaseStudyFooterProps> = ({ currentProjectId, onNavigate }) => {
   const { previous, next } = neighbors(currentProjectId);
 
@@ -16,34 +16,18 @@ export const CaseStudyFooter: React.FC<CaseStudyFooterProps> = ({ currentProject
     onNavigate(id);
   };
 
+  const cell = 'group block px-5 pt-6 pb-7 no-underline text-foreground hover:bg-secondary transition-colors';
+
   return (
-    <div className="bg-[#F7F9F4] mt-16">
-      <nav aria-label="More case studies" className="max-w-6xl mx-auto px-6 py-12">
-        <div className="flex items-center justify-between gap-6">
-          <a
-            href={caseStudyPath(previous.id)}
-            onClick={go(previous.id)}
-            className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-          >
-            <ChevronLeft size={20} aria-hidden="true" />
-            <div className="text-left">
-              <div className="text-sm">Previous</div>
-              <div className="font-medium">{previous.title}</div>
-            </div>
-          </a>
-          <a
-            href={caseStudyPath(next.id)}
-            onClick={go(next.id)}
-            className="flex items-center gap-2 text-primary hover:text-primary/80 transition-colors rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-          >
-            <div className="text-right">
-              <div className="text-sm">Next</div>
-              <div className="font-medium">{next.title}</div>
-            </div>
-            <ChevronRight size={20} aria-hidden="true" />
-          </a>
-        </div>
-      </nav>
-    </div>
+    <nav aria-label="More case studies" className="cells grid-cols-1 sm:grid-cols-2 mt-16">
+      <a href={caseStudyPath(previous.id)} onClick={go(previous.id)} className={cell}>
+        <span className="block text-small text-muted-foreground">← Previous</span>
+        <span className="block mt-1.5 font-heading text-h3 group-hover:text-primary">{previous.title}</span>
+      </a>
+      <a href={caseStudyPath(next.id)} onClick={go(next.id)} className={`${cell} sm:text-right`}>
+        <span className="block text-small text-muted-foreground">Next →</span>
+        <span className="block mt-1.5 font-heading text-h3 group-hover:text-primary">{next.title}</span>
+      </a>
+    </nav>
   );
 };

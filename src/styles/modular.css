@@ -1,0 +1,71 @@
+/* The modular grid. Every block sits in a hairline cell: the container draws
+   the top and left lines, each child draws its right and bottom lines, so
+   neighbours share one line. Cells hold a ground color of their own only
+   when they need to stand out (sage, olive or white). */
+@layer components {
+  .shell {
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 4rem);
+  }
+  .cells {
+    display: grid;
+    border-left: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+  }
+  .cells-flex {
+    display: flex;
+    flex-wrap: wrap;
+    border-left: 1px solid var(--border);
+    border-top: 1px solid var(--border);
+  }
+  .cells > *,
+  .cells-flex > * {
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    min-width: 0;
+  }
+  /* Auto-fit columns: as many as fit at the given minimum width. */
+  .cols-fit-200 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); }
+  .cols-fit-260 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.25rem), 1fr)); }
+  .cols-fit-300 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr)); }
+  .cols-fit-340 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 21.25rem), 1fr)); }
+  /* A row of label column + text column that stacks on phones. */
+  /* Side and main always pair up on one line (a third and two thirds),
+     so each label stays beside its own text; on phones both go full width. */
+  .cell-side { flex: 0 1 33.3333%; padding: 1.5rem 1.25rem; }
+  .cell-main { flex: 0 1 66.6667%; padding: 1.5rem 1.25rem 1.75rem; }
+  @media (max-width: 47.99rem) {
+    .cell-side, .cell-main { flex-basis: 100%; }
+  }
+  .cell-full { flex: 1 1 100%; }
+  .cell-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  /* A full-width link row with an arrow at the end. */
+  .cell-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4rem;
+    padding: 0 1.25rem;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    color: var(--foreground);
+    transition: background-color 150ms, color 150ms;
+  }
+  .cell-link:hover { background-color: var(--secondary); color: var(--primary); }
+  /* White body under a green header, used on Work, Leadership, Impact and case studies. */
+  .band-white { background: #ffffff; border-top: 1px solid var(--border); }
+  /* Olive band. Its lines are a lighter olive so they still read. */
+  .band-olive { background: var(--primary); color: var(--background); }
+  .band-olive.cells, .band-olive.cells-flex,
+  .band-olive.cells > *, .band-olive.cells-flex > * { border-color: #6e7e3d; }
+  .serif { font-family: var(--font-heading); }
+}
