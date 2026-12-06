@@ -292,7 +292,7 @@ export const CaseStudyTemplate: React.FC<{
             </ol>
           </section>
 
-          <section aria-labelledby="why-heading" className="on-dark band-olive cells-flex mt-12">
+          <section aria-labelledby="why-heading" className="on-dark band-ink cells-flex mt-12">
             <div className="cell-side !py-7">
               <h2 id="why-heading" className="m-0 font-body font-normal text-label uppercase tracking-[0.08em]">Why it mattered to me</h2>
             </div>

@@ -55,7 +55,7 @@ export const CaseStudyNav: React.FC<CaseStudyNavProps> = ({ currentProjectId, on
       </div>
       <motion.div
         aria-hidden="true"
-        className="absolute left-0 right-0 -bottom-px h-[2px] bg-primary origin-left"
+        className="absolute left-0 right-0 -bottom-px h-[2px] bg-[var(--signal)] origin-left"
         style={{ scaleX: scrollYProgress }}
       />
     </nav>

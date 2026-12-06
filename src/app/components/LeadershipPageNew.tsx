@@ -240,7 +240,7 @@ export const LeadershipPageContent = () => {
       >
         {/* Bento from 1024px: the lead story takes the tall left tile, the two shorter cards stack on the right. */}
         <div className="cells grid-cols-1 lg:grid-cols-5">
-          <div className="on-dark bg-primary p-8 lg:col-span-3 lg:row-span-2 lg:p-10 lg:flex lg:flex-col lg:justify-between lg:gap-10">
+          <div className="on-dark bg-foreground text-background p-8 lg:col-span-3 lg:row-span-2 lg:p-10 lg:flex lg:flex-col lg:justify-between lg:gap-10">
             <div aria-hidden="true" className="hidden lg:block font-body font-medium text-white/80 text-label uppercase tracking-caps">
               Android 10
             </div>
@@ -335,7 +335,7 @@ export const LeadershipPageContent = () => {
             // credit at the bottom. On phones the boxes stack in reading order.
             const Box = ({ q, className, dark, lead }: { q: typeof quotes[number]; className: string; dark?: boolean; lead?: boolean }) => (
               <figure
-                className={`${className} ${dark ? 'on-dark bg-primary' : ''} flex flex-col p-6 md:p-8 lg:p-10`}
+                className={`${className} ${dark ? 'on-dark bg-foreground text-background' : ''} flex flex-col p-6 md:p-8 lg:p-10`}
               >
                 <span className={`pill mb-6 ${dark ? 'pill-dark' : ''}`}>{q.tag}</span>
                 <blockquote

@@ -15,7 +15,7 @@
   outline-offset: 3px;
 }
 
-/* On dark green sections the ring turns white so it stays visible. */
+/* On ink sections the ring turns white so it stays visible. */
 .on-dark :focus-visible {
   outline-color: #fff;
 }

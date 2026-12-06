@@ -439,7 +439,7 @@ const PortfolioWireframes = () => {
                   <motion.span
                     layoutId="nav-underline"
                     aria-hidden="true"
-                    className="absolute left-0 right-0 -bottom-1.5 h-0.5 bg-primary"
+                    className="absolute left-0 right-0 -bottom-1.5 h-0.5 bg-[var(--signal)]"
                     transition={{ duration: 0.2, ease: "easeOut" }}
                   />
                 )}
@@ -540,7 +540,7 @@ const PortfolioWireframes = () => {
   });
 
   // Inline links in the intro: olive text that darkens on hover and focus, no underline.
-  const heroLink = "text-primary no-underline hover:text-[#3d4c0d] focus-visible:text-[#3d4c0d] transition-colors";
+  const heroLink = "text-primary no-underline hover:text-[#7a2f00] focus-visible:text-[#7a2f00] transition-colors";
 
   // The name is set letter by letter in a 6 x 2 grid. The sixth cell holds
   // the portrait; one letter sits on olive and two are italic for rhythm.
@@ -566,7 +566,7 @@ const PortfolioWireframes = () => {
                 <span
                   key={i}
                   aria-hidden="true"
-                  className={`aspect-square flex items-center justify-center font-heading font-medium leading-none ${c.italic ? "italic" : ""} ${c.olive ? "bg-primary text-background" : ""}`}
+                  className={`aspect-square flex items-center justify-center font-heading font-medium leading-none ${c.italic ? "italic" : ""} ${c.olive ? "bg-[var(--signal)] text-foreground" : ""}`}
                   style={{ fontSize: "clamp(2.5rem, 11vw, 10.5rem)" }}
                 >
                   {c.ch}
@@ -638,7 +638,7 @@ const PortfolioWireframes = () => {
         </div>
 
         {/* Results on the olive band */}
-        <section aria-labelledby="results-heading" className="on-dark band-olive cells grid-cols-1 md:grid-cols-3 mt-12">
+        <section aria-labelledby="results-heading" className="on-dark band-ink cells grid-cols-1 md:grid-cols-3 mt-12">
           <h2 id="results-heading" className="col-span-full m-0 px-5 pt-10 pb-3 font-body font-normal text-label uppercase tracking-[0.08em]">Results</h2>
           {[
             { value: "52% vs 39%", label: "AI-assisted search", detail: "JSTOR Dynamic Search queries that led people to content, versus keyword search" },
@@ -646,12 +646,12 @@ const PortfolioWireframes = () => {
             { value: "Top 1%", label: "Accessibility", detail: "JSTOR in the WebAIM Million, with a 98% drop in accessibility errors" },
           ].map((r) => (
             <div key={r.label} className="px-5 pt-6 pb-8">
-              <p className="m-0 font-heading text-stat">{r.value}</p>
+              <p className="m-0 font-heading text-stat text-[var(--signal)]">{r.value}</p>
               <p className="m-0 mt-3 text-body">{r.label}</p>
-              <p className="m-0 mt-1 text-small text-[#dce2cc]">{r.detail}</p>
+              <p className="m-0 mt-1 text-small text-[#cfcbc2]">{r.detail}</p>
             </div>
           ))}
-          <a {...pageLink("impact")} className="cell-link col-span-full !text-background hover:!bg-[#4a5a1f]">View all results<span aria-hidden="true">→</span></a>
+          <a {...pageLink("impact")} className="cell-link col-span-full !text-background hover:!bg-[#2a2a2a]">View all results<span aria-hidden="true">→</span></a>
         </section>
 
         {/* Leadership teaser */}

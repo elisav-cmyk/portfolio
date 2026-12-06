@@ -63,9 +63,9 @@
   .cell-link:hover { background-color: var(--secondary); color: var(--primary); }
   /* White body under a green header, used on Work, Leadership, Impact and case studies. */
   .band-white { background: #ffffff; border-top: 1px solid var(--border); }
-  /* Olive band. Its lines are a lighter olive so they still read. */
-  .band-olive { background: var(--primary); color: var(--background); }
-  .band-olive.cells, .band-olive.cells-flex,
-  .band-olive.cells > *, .band-olive.cells-flex > * { border-color: #6e7e3d; }
+  /* Ink band. Its lines are a lighter grey so they still read. */
+  .band-ink { background: var(--foreground); color: var(--background); }
+  .band-ink.cells, .band-ink.cells-flex,
+  .band-ink.cells > *, .band-ink.cells-flex > * { border-color: #3a3a37; }
   .serif { font-family: var(--font-heading); }
 }
