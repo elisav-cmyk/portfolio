@@ -141,7 +141,6 @@ const Figure: React.FC<{ figure: CaseStudyFigure }> = ({ figure }) => {
   if (figure.gallery) {
     return <Gallery images={figure.gallery} caption={figure.caption} tall={figure.galleryTall} />;
   }
-  const wide = figure.width === 'wide';
   if (figure.video) {
     const still = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     return (
@@ -164,16 +163,17 @@ const Figure: React.FC<{ figure: CaseStudyFigure }> = ({ figure }) => {
       </figure>
     );
   }
-  // Images sit in a full-width cell with no outline of their own.
+  // Images sit in a full-width cell with no outline of their own, shown at
+  // their own size (never stretched, so they stay sharp) and only shrunk to fit.
   return (
     <figure className="cell-full m-0 px-5 py-8">
       <img
         src={figure.src}
         alt={figure.alt}
-        className={`block h-auto mx-auto w-full ${wide ? 'max-w-[65rem]' : 'max-w-[48rem]'}`}
+        className="block h-auto w-auto max-w-full mx-auto"
       />
       {figure.caption && (
-        <figcaption className={`font-body text-muted-foreground mt-3 text-small mx-auto ${wide ? 'max-w-[65rem]' : 'max-w-[48rem]'}`}>
+        <figcaption className="font-body text-muted-foreground mt-3 text-small text-center">
           {figure.caption}
         </figcaption>
       )}

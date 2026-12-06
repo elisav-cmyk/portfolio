@@ -85,7 +85,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
 
       {/* View Case Study Link */}
       <div className="flex items-center justify-between w-full">
-        <span className="font-body text-primary group-hover:underline text-small">
+        <span className="font-body text-primary group-hover:text-[#3d4c0d] text-small">
           View case study
         </span>
         <ChevronRight className="text-primary transition-transform duration-150 group-hover:translate-x-0.5" size={16} aria-hidden="true" />

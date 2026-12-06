@@ -539,6 +539,9 @@ const PortfolioWireframes = () => {
     },
   });
 
+  // Inline links in the intro: olive text that darkens on hover and focus, no underline.
+  const heroLink = "text-primary no-underline hover:text-[#3d4c0d] focus-visible:text-[#3d4c0d] transition-colors";
+
   // The name is set letter by letter in a 6 x 2 grid. The sixth cell holds
   // the portrait; one letter sits on olive and two are italic for rhythm.
   const nameCells: { ch?: string; italic?: boolean; olive?: boolean }[] = [
@@ -583,9 +586,9 @@ const PortfolioWireframes = () => {
             <div className="md:col-span-2 px-5 py-6">
               <p className="m-0 max-w-[34ch] font-body" style={{ fontSize: "clamp(1.25rem, 1.9vw, 1.625rem)", lineHeight: 1.35 }}>
                 Design leader for AI search and products people use in the real world. I{" "}
-                <a {...caseLink("ethical-ai")}>set direction from research</a>,{" "}
-                <a {...caseLink("razr-foldable")}>connect the people who need to agree</a>, and{" "}
-                <a {...caseLink("ai-library")}>get stalled work moving</a>.
+                <a {...caseLink("ethical-ai")} className={heroLink}>set direction from research</a>,{" "}
+                <a {...caseLink("razr-foldable")} className={heroLink}>connect the people who need to agree</a>, and{" "}
+                <a {...caseLink("ai-library")} className={heroLink}>get stalled work moving</a>.
               </p>
             </div>
             <div className="px-5 py-6 text-small leading-relaxed">
