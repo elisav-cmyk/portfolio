@@ -617,12 +617,12 @@ const PortfolioWireframes = () => {
         {/* Featured work: image cards in the same grid */}
         <div className="cells grid-cols-1 md:grid-cols-3 border-t-0">
           {[
-            { id: "ethical-ai", company: "JSTOR", years: "2023–26", title: "AI That Shows Its Sources", image: researchCardImage, position: "object-center", bg: "" },
-            { id: "grubhub-direct", company: "Grubhub", years: "2020–21", title: "Restaurants Own Their Orders", image: grubhubImage, position: "object-top", bg: "bg-surface-variant" },
-            { id: "razr-foldable", company: "Motorola", years: "2016–20", title: "Bringing Back the RAZR", image: razrHeroImage, position: "object-center", bg: "" },
+            { id: "ethical-ai", company: "JSTOR", years: "2023–26", title: "AI That Shows Its Sources", image: researchCardImage, position: "object-center" },
+            { id: "grubhub-direct", company: "Grubhub", years: "2020–21", title: "Restaurants Own Their Orders", image: grubhubImage, position: "object-top" },
+            { id: "razr-foldable", company: "Motorola", years: "2016–20", title: "Bringing Back the RAZR", image: razrHeroImage, position: "object-center" },
           ].map((p) => (
             <a key={p.id} {...caseLink(p.id)} className="group flex flex-col gap-4 p-5 no-underline text-foreground hover:bg-secondary transition-colors">
-              <img src={p.image} alt="" className={`w-full aspect-[16/10] object-cover ${p.position} ${p.bg}`} />
+              <img src={p.image} alt="" className={`w-full aspect-[16/10] object-cover ${p.position}`} />
               <span className="cell-label">{p.company} · {p.years}</span>
               <span className="font-heading group-hover:text-primary" style={{ fontSize: "clamp(1.375rem, 2vw, 1.875rem)", lineHeight: 1.15 }}>{p.title}</span>
             </a>
