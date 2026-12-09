@@ -19,7 +19,7 @@ const data: CaseStudyData = {
     {
       title: 'Let senior leads own it',
       paragraphs: [
-        "My senior design leads owned the design and the technical integration. I set direction, advised executives, and stepped in when another team's roadblock slowed them down.",
+        "My three senior designers wrote the proposal together, then split the work: one led search results, one the collections pages and one the item pages. I set direction, advised executives, and stepped in when another team's roadblock slowed them down.",
       ],
     },
     {
@@ -34,11 +34,17 @@ const data: CaseStudyData = {
         'The team designed JSTOR item pages for images, audio and video, and worked with Visual Resources Association librarians to agree on one metadata pattern for every new content type. A new Browse Images page, launched in February 2024, began showcasing Artstor collections to everyone on JSTOR.',
       ],
     },
+    {
+      title: 'Traded scope for what users needed most',
+      paragraphs: [
+        "Search accepted most of our recommendations in concept and narrowed them for cost. We didn't get better filtering and image management; I negotiated grouping collections, consortia and portals in the filters, which users needed most. A rights filter was deferred because rights data covered only about 2% of images and license data about 18%, so it would have misled people.",
+      ],
+    },
   ],
   results: [
     'Audio and video support went live in December 2023.',
     "The integration was completed in June 2024, ahead of Artstor's August 1 retirement date.",
-    'In 2024, the first full year on JSTOR, Artstor use rose about 35%, from about 2.22 million to 3 million uses.',
+    'In 2024, the first full year on JSTOR, use of Artstor content rose about 35%, from about 2.22 million to 3 million uses. Across the move, JSTOR kept about 70% of the use the same collections had on standalone Artstor in 2022.',
     "In October 2026, School Library Journal's review called the Workspace features \u201cpowerful ways to collect, organize, present and share images.\u201d",
   ],
   why: ['My job here was to trust my leads, stay close, and move fast when they hit a wall. They delivered early.'],

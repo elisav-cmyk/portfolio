@@ -23,10 +23,10 @@ interface Tile extends Stat {
 
 const numbers: Tile[] = [
   { size: "lead", kicker: "Reach", tint: true, value: "111M+", label: "Annual Users", detail: "JSTOR, across 194 countries" },
-  { size: "wide", kicker: "Teams", value: "33", label: "Designers Led", detail: "6 studios in the US, China and Brazil, within $9.78B operations. Leading design teams since 2006." },
+  { size: "wide", kicker: "Teams", value: "33", label: "Designers Led", detail: "6 studios in the US, China and Brazil, for Motorola Mobility, a $9.78B business in 2017 (Lenovo financial reporting). Leading design teams since 2006." },
   { size: "small", value: "~11,400", label: "Institutions", detail: "Where JSTOR's AI research tool rolled out" },
-  { size: "small", value: "14,000", label: "Libraries", detail: "Supported by JSTOR" },
-  { size: "wide", kicker: "Devices", tint: true, value: "~1B", label: "Devices", detail: "Motorola phones from 2002–2020 that my work touched, as a researcher, carrier negotiator, designer and design leader" },
+  { size: "small", value: "14,000+", label: "Institutions", detail: "Subscribe to JSTOR worldwide" },
+  { size: "wide", kicker: "Devices", tint: true, value: "~1B", label: "Devices", detail: "Motorola phones shipped with my work, 2002–2020, as a researcher, carrier negotiator, designer and design leader" },
   { size: "small", value: "23M+", label: "Moto App Active Users", detail: "Motorola" },
   { size: "small", value: "20+", label: "Designers Hired", detail: "Across my Director roles" },
 ];
@@ -65,14 +65,29 @@ const results: Stat[] = [
     detail: "Grubhub Direct restaurants that listed their site on Google Business Profile received nearly 20x the orders in testing",
   },
   {
-    value: "+37.2%",
-    label: "Individual Subscriptions",
-    detail: "JPASS sales in 2026 through November 24, versus the same period in 2025, with net revenue up 32% through October",
+    value: "+38%",
+    label: "JPASS Sales",
+    detail: "Year over year, against a 25% goal. A senior designer on my team and I developed the subscription model; his changes drove the growth.",
   },
   {
     value: "40% → 63%",
-    label: "Login Success",
-    detail: "Clearer login error messages, launched in September 2023, raised sign-in success for institutional users",
+    label: "Login Recovery",
+    detail: "After a failed password attempt, the share of users who went on to sign in with OAuth, in an early before/after snapshot of clearer error messages (September 2023)",
+  },
+  {
+    value: "~1,500",
+    label: "Documents in Under 2 Hours",
+    detail: "Initial metadata from JSTOR Seeklight, work that would take one full-time staff member 9 to 10 weeks. Archivists review and refine it.",
+  },
+  {
+    value: "28% → 55%",
+    label: "Publisher Admin Activation",
+    detail: "2025 to 2026 so far (523 to 1,033 publishers), from a program where design rebuilt onboarding and the insights dashboard",
+  },
+  {
+    value: "93%",
+    label: "AI Alt Text Accepted",
+    detail: "Of 942 AI-written image descriptions, accepted as is or with light edits in the first evaluation, against a 75% goal",
   },
 ];
 
@@ -91,7 +106,7 @@ const recognition = [
   },
   {
     title: "Android Platform Influence",
-    text: "Shared Motorola's gesture research with Google and adopted the Android 10 standard. Our RAZR cover-screen model shaped Google's patterns for small foldable screens.",
+    text: "Shared Motorola's gesture research with Google and adopted the Android 10 standard. Negotiated Google's approval to ship the RAZR external display on Android 9; the concepts we shared informed Android 10's small-screen guidance.",
   },
 ];
 
@@ -146,7 +161,7 @@ export const ImpactPageContent: React.FC<ImpactPageProps> = ({
       <div className="shell pt-12 pb-16">
         <section className="mb-12">
           <SectionHeading id="results">Business Results</SectionHeading>
-          <div className="cells grid-cols-1 sm:grid-cols-2 border-t-0">
+          <div className="cells grid-cols-1 sm:grid-cols-2 sm:[&>*:last-child:nth-child(odd)]:col-span-2 border-t-0">
             {results.map((s) => (
               <StatCard key={s.label} {...s} large />
             ))}

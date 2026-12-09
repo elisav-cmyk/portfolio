@@ -591,19 +591,19 @@ const PortfolioWireframes = () => {
             <div className="px-5 py-6 text-small leading-relaxed">
               Director, Product Design
               <br />
-              JSTOR (ITHAKA)
+              JSTOR (ITHAKA), reporting to the Senior VP of Product
               <br />
-              <span className="text-muted-foreground">Previously Grubhub · Global UX Director, Motorola</span>
+              <span className="text-muted-foreground">Previously Director, Product Design, Grubhub · Head of Global UX, Motorola</span>
             </div>
           </div>
 
           {/* Four scope numbers, each with a plain line saying what it means */}
           <div className="cells grid-cols-2 lg:grid-cols-4 border-t-0">
             {[
-              { value: "20+", label: "Years in design", detail: "Leading teams since 2006" },
+              { value: "20", label: "Years leading design teams", detail: "Since 2006, at Motorola, Grubhub and JSTOR" },
               { value: "33", label: "Designers led", detail: "6 studios in the US, Brazil and China" },
               { value: "111M+", label: "People a year", detail: "Use the JSTOR products my team designs" },
-              { value: "~1B", label: "Devices my work touched", detail: "Motorola, 2002–2020, from research to design leadership" },
+              { value: "~1B", label: "Motorola devices shipped with my work", detail: "2002–2020: core-app research, then carrier teams, then whole studios" },
             ].map((stat) => (
               <div key={stat.label} className="p-5">
                 <div className="font-heading text-stat">{stat.value}</div>
@@ -639,7 +639,7 @@ const PortfolioWireframes = () => {
           <h2 id="results-heading" className="col-span-full m-0 px-5 pt-10 pb-3 font-body font-normal text-label uppercase tracking-[0.08em]">Results</h2>
           {[
             { value: "52% vs 39%", label: "AI-assisted search", detail: "JSTOR Dynamic Search queries that led people to content, versus keyword search" },
-            { value: "+80%", label: "Primary source use", detail: "Year over year, after my team moved JSTOR recommendations inline and above the fold" },
+            { value: "+80%", label: "Primary source use", detail: "After our first design, a sticky footer, went unnoticed, we tested three placements; the winner put recommendations inline and above the fold (Q1 2023 vs. Q1 2022)" },
             { value: "Top 1%", label: "Accessibility", detail: "JSTOR in the WebAIM Million, with a 98% drop in accessibility errors" },
           ].map((r) => (
             <div key={r.label} className="px-5 pt-6 pb-8">
