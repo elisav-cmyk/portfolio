@@ -11,10 +11,10 @@ const data: CaseStudyData = {
   subtitle: "JSTOR on phones, as someone's main screen or a second one",
   role: 'Director, Product Design, JSTOR',
   partners: 'Product Management, Engineering, User Insights Research, Accessibility, Visual Resources Association library leads',
-  glance: "Set one mobile point of view across four JSTOR projects as mobile grew to 40% of traffic. A new phone reader raised text engagement 27.9% in an A/B test with 225,000+ users.",
-  context: ["JSTOR could no longer treat mobile as an afterthought. Between 2018 and 2025, mobile traffic grew from 17% to 40% (surpassing 34% in 2024), yet the mobile experience had failed to keep pace. The page viewer was the clearest example: only 63% of users were satisfied with it, and people couldn't search within a document."],
+  glance: "Set one mobile point of view across four JSTOR projects as mobile grew to a high of 40% of traffic in 2023. A new phone reader raised text engagement 27.9% in an A/B test with 225,000+ users.",
+  context: ["JSTOR could no longer treat mobile as an afterthought. Mobile grew from 17% of JSTOR traffic in 2018 to a high of 40% in May 2023, yet the mobile experience had failed to keep pace. The page viewer was the clearest example: only 63% of users were satisfied with it, and people couldn't search within a document."],
   moves: [
-    { title: "Set one point of view across four projects", paragraphs: ["We agreed on a way of seeing the problem: put essential tasks first, assume short sessions, and treat mobile as an access problem, not a responsive-CSS problem."] },
+    { title: "Set one point of view across four projects", paragraphs: ["I wrote a 2023 Mobile POV that tied rising mobile use, including mobile-only users and people in regions with limited computer access, to search, reading, downloading, sign-in and turnaway pages. It argued that mobile belongs in every redesign and set the principles I held teams to: essential tasks first, short or interrupted sessions, context preserved, no gesture-only interactions, large touch targets and clear scrolling. The team shipped the features."] },
     { title: "Homepage (2021-2022)", paragraphs: ["People told us they \"just want search,\" so we rebuilt navigation around a single menu and simplified the header."] },
     { title: "Reader (2023)", paragraphs: ["We replaced the page-image viewer with a PDF reader built for phones, with continuous scrolling, search within the document and pinch-to-zoom."] },
     { title: "Audio and video (2023)", paragraphs: ["New media pages were designed mobile-first, with an audio player anchored at the bottom of the screen and transcripts linked to timestamps."] },

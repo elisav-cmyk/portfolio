@@ -24,8 +24,8 @@ const data: CaseStudyData = {
   glance: "Led design for Grubhub Direct, commission-free ordering for local restaurants, launched six months after kickoff. In testing, restaurants that listed it on Google Business Profile saw nearly 20x the orders.",
   context: ["During the pandemic, independent restaurants were fighting to stay open, while the delivery apps they relied on charged commissions that could top 40% of revenue and kept the customer data. Grubhub set out to give independent restaurants and small chains the branded, commission-free ordering site that only large chains had been able to build.", "A big part of the plan was meeting diners where they already look for a place to eat: Google Search and Maps."],
   moves: [
-    { title: "Hired ahead of the acquisition", paragraphs: ["In the year leading up to the $7.3B Just Eat Takeaway acquisition, I hired 5 people (a design manager, 3 senior designers and a content strategist) so the team could keep building the platform through the transition."] },
-    { title: "Designed for two kinds of owners", paragraphs: ["I directed the vision for bringing LevelUp's enterprise technology into Grubhub's self-service platform. An owner with no technical help could set up a branded site in minutes; a chain with its own developers got APIs, SDKs and a developer portal."] },
+    { title: "Hired ahead of the acquisition", paragraphs: ["In the year leading up to the $7.3B Just Eat Takeaway acquisition, I hired 5 people (a design manager, 3 senior designers and a content strategist), 3 of them in new roles, so my team of 13 could keep building the platform through the transition."] },
+    { title: "Designed for two kinds of owners", paragraphs: ["Before Direct, Grubhub's branded ordering was custom-built for large chains. I directed the vision for bringing that LevelUp technology into a self-service platform: an independent owner with no technical help could launch a branded site in minutes in three steps (import, customize, share), and a chain with its own developers got APIs, SDKs and a developer portal."] },
     { title: "Started with operators", paragraphs: ["Our product definition came from research with restaurant operators, from a first-time owner who wanted to change a logo in minutes to a chain with an engineering team."] },
     { title: "Made running a restaurant simpler", paragraphs: ["Menus imported and updated automatically, and one Merchant Portal let owners manage menus, hours, finances and orders in one place."] },
   ],
@@ -48,7 +48,7 @@ const data: CaseStudyData = {
       ],
     },
   ],
-  results: ["In testing, restaurants that listed their Direct site on their Google Business Profile, so it appeared on Search and Maps, received on average nearly 20x the orders of those that didn't.", "Grubhub Direct launched in May 2021, six months after kickoff.", "Restaurants kept 100% of their direct sales and owned their customer data, which they could use for loyalty and promotions."],
+  results: ["In testing, restaurants that listed their Direct site on their Google Business Profile, so it appeared on Search and Maps, received on average nearly 20x the orders of those that didn't.", "Restaurants that linked to Direct from their own website saw 72x more daily orders.", "Grubhub Direct launched in May 2021, six months after kickoff.", "Restaurants kept 100% of their direct sales and owned their customer data, which they could use for loyalty and promotions."],
   why: ["I love hunting for the next great local restaurant. Helping those restaurants keep their customers, at a time when many were at risk of closing, was work I cared about."],
   videos: [
     {

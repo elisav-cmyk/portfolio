@@ -54,23 +54,29 @@ const career = [
     org: 'JSTOR / ITHAKA',
     role: 'Director, Product Design',
     years: '2021–present',
-    text: 'Lead design for the AI research tool, Dynamic Search, platform integration and accessibility, used at institutions in 194 countries. I manage the product designers and a Senior Accessibility Manager.',
+    text: 'Report to the Senior VP of Product. Lead a team of four (two senior designers, a designer and a senior accessibility manager) across the AI research tool, Dynamic Search, platform integration and accessibility, used at institutions in 194 countries. Hired 5 people in five years.',
   },
   {
     org: 'Grubhub',
     role: 'Director, Product Design, Restaurant & Driver',
     years: '2020–2021',
-    text: 'Led design for restaurant and driver products, including Grubhub Direct. Hired 5 people in one year.',
+    text: 'Led a team of 13 designing restaurant and driver products, including Grubhub Direct. Hired 5 people in one year (a design manager, 3 senior designers and a content strategist), 3 of them in new roles.',
   },
   {
     org: 'Motorola Mobility',
-    role: 'Global UX Director',
+    role: 'Head of Global UX',
     years: '2018–2020',
     text: 'Led 33 designers across 6 studios in Chicago, São Paulo, Beijing, Shanghai, Shenzhen and Nanjing, for a 24-device portfolio.',
   },
   {
     org: 'Motorola Mobility',
-    role: 'Director, São Paulo Design Studio',
+    role: 'Director, Americas UX',
+    years: '2017–2018',
+    text: 'Led UX for the Americas for about six months before taking global responsibility for all studios.',
+  },
+  {
+    org: 'Motorola Mobility',
+    role: 'Director, São Paulo Studio, Consumer Experience Design',
     years: '2016–2017',
     text: 'Moved to São Paulo in 2015 to manage the UX team, then became Director of the multidisciplinary studio of 13.',
   },
@@ -78,7 +84,7 @@ const career = [
     org: 'Motorola',
     role: 'Research to Senior Design Manager, UX',
     years: '2002–2015',
-    text: 'Researched 22 mobile platforms, then moved into design leadership. Leading teams since 2006.',
+    text: 'Researched 22 mobile platforms, worked as a carrier liaison from 2005, and from 2006 managed design teams in UX, UI, and industrial design.',
   },
 ];
 
@@ -209,7 +215,8 @@ export const LeadershipPageContent = () => {
             </p>
             <p className={`${body} m-0`}>
               My job is to connect what customers need with what engineering can build, make the call clearly, and
-              give senior leads room to do their best work. I&apos;ve led teams on three continents, including two
+              give senior leads room to do their best work. I run the system the team works in; designers lead execution
+              in their own areas. I&apos;ve led teams on three continents, including two
               and a half years living in São Paulo and running studios in China across a 13-hour time difference.
             </p>
           </div>
@@ -259,8 +266,9 @@ export const LeadershipPageContent = () => {
 
           <Card title="Foldables and the Android Framework" className="lg:col-span-2">
             <p className={body}>
-              I directed the UX for the Android RAZR foldable as a partner to the Android team. Our three-part
-              cover-screen model shaped Google&apos;s patterns for small foldable screens.
+              I directed the UX + UI for the Android RAZR foldable and negotiated Google&apos;s approval to ship its
+              external display on Android 9. The concepts we shared with the Android team, built on the Wear OS
+              navigation model, informed the small-screen guidance it released with Android 10.
             </p>
           </Card>
 
@@ -299,8 +307,25 @@ export const LeadershipPageContent = () => {
           </Card>
           <Card title="Pharos design system">
             <p className={body}>
-              As executive champion for Pharos, JSTOR&apos;s design system, I help shape its federated stewardship
-              model and advocate for shared workflows in Storybook, Figma and MCP.
+              As executive champion for Pharos, JSTOR&apos;s design system, I accepted a federated model instead of
+              rebuilding a central team, and argued in exchange for clear owners, contribution paths, acceptance
+              criteria and maintenance expectations. I held firm on system health and compromised on the structure.
+            </p>
+          </Card>
+          <Card title="How I run the team">
+            <p className={body}>
+              A weekly Design Ops meeting and two Design Review slots a week, open to product, engineering and
+              Insights partners. In critique, presenters name the problem, the user job, the intended change and
+              their hypothesis before anyone debates the solution. The question I come back to: &quot;What are we
+              trying to accomplish, why this approach, and what would tell us it worked?&quot;
+            </p>
+          </Card>
+          <Card title="Preparing the team for AI">
+            <p className={body}>
+              In 2026 I recommended how ITHAKA&apos;s design team should change for AI: a skills rubric that rewards
+              problem framing, process ownership and review of AI output, and two growth paths from senior
+              designer, design strategy and design engineering, so not every designer has to code. The Senior VP of
+              Product approved adding these expectations to our design job descriptions.
             </p>
           </Card>
         </div>

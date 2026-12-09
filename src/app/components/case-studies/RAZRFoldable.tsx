@@ -15,9 +15,9 @@ const data: CaseStudyData = {
   years: '2016-2020',
   title: 'Bringing Back the RAZR',
   subtitle: "The Android RAZR: the classic flip phone, back as a foldable",
-  role: 'Director, São Paulo Design Studio, then Global UX Director, Motorola Mobility',
+  role: 'Director, São Paulo Studio, then Head of Global UX, Motorola Mobility',
   partners: 'Industrial Design, Research, Engineering (HW/SW), Product Management (HW/SW), Marketing',
-  glance: "Led the design team that brought back the RAZR as a foldable Android phone, working with Google's Android team. Its glanceable cover screen shaped Google's patterns for small foldable screens and won a Red Dot \"Best of the Best.\"",
+  glance: "Led the design team that brought back the RAZR as a foldable Android phone, working with Google's Android team. I negotiated Google's approval to ship its glanceable external display on Android 9, and it won a Red Dot \"Best of the Best.\"",
   extra: [{ label: 'Award', value: 'Red Dot "Best of the Best" 2020' }],
   context: ["Motorola was strong in mid-tier phones, but it had struggled to ship a premium device after its Droid partnership with Verizon ended. People still told me stories about their RAZR flip phones, so Motorola decided to bring it back as a foldable Android phone."],
   moves: [
@@ -54,7 +54,7 @@ const data: CaseStudyData = {
   ],
   results: ["The razr won a 2020 Red Dot \"Best of the Best,\" the top distinction in Red Dot product design, among more than 6,500 products from 60 countries.", "I presented the razr experience to Verizon's senior leadership when they visited Chicago to plan the launch.", "The industrial designer was promoted to Senior Designer. She and the UI designer both became Design Managers after I left Motorola.", "\"The cover display makes much better use of its small size than the Galaxy Fold.\" (Android Central, December 2019)"],
   resultsFigure: { src: redDotImage, alt: 'Red Dot Award: Best of the Best 2020' },
-  why: ["What I'm proudest of is the team. Designers new to mobile built a phone that reviewers called one of the most novel in years."],
+  why: ["What I'm proudest of is the team. Designers new to mobile built a phone CNET called \"one of the most novel phones in recent memory\" (November 2019)."],
 };
 
 interface Props {

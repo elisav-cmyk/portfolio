@@ -19,14 +19,14 @@ const data: CaseStudyData = {
     {
       title: 'Kept the design system alive',
       paragraphs: [
-        "The dedicated team behind Pharos, JSTOR's design system, had been disbanded, and the cross-functional Pharos Wickies guild was losing momentum. I joined the guild as its executive champion and have kept pushing updates to the system. I helped shape a federated stewardship model and advocated for a modern workflow built around reusable components documented in Storybook and checked with Chromatic visual regression testing. More recently, developers connected the Pharos GitHub repository to their AI coding tools. On the design side, I've explored Figma Code Connect and MCP, and our designers are improving how Figma connects to Storybook and our prototyping tools, so developers get more accurate examples.",
+        "The dedicated team behind Pharos, JSTOR's design system, had been disbanded, and the cross-functional Pharos wickies guild was losing momentum. The problem wasn't missing components; it was the loss of central ownership. As executive champion, I accepted a federated model and argued in exchange for clear owners, GitHub contribution paths, acceptance criteria and maintenance expectations. I also advocated for a modern workflow built around reusable components documented in Storybook and checked with Chromatic visual regression testing. More recently, developers connected the Pharos GitHub repository to their AI coding tools. On the design side, I've explored Figma Code Connect and MCP, and our designers are improving how Figma connects to Storybook and our prototyping tools, so developers get more accurate examples.",
       ],
     },
     {
       title: 'Built accessibility into the work',
       paragraphs: [
         'I hired an accessibility lead in 2021 and gave him room to build a program of automated checks, manual audits and early reviews with designers, so problems were caught before they shipped instead of after.',
-        'The team also designed an Alt text button on JSTOR images that generates AI-written alt text. School Library Journal reported in 2026 that it meets WCAG 2.0 Level A and AA.',
+        "The team also designed an Alt text button on JSTOR images that generates AI-written alt text. In the first evaluation, reviewers accepted 93% of 942 descriptions as is or with light edits, against a 75% goal. Screen-reader testing showed the text wasn't consistently announced, so the next round tests with people who rely on screen readers. School Library Journal reported in 2026 that it meets WCAG 2.0 Level A and AA.",
       ],
     },
     {
@@ -39,7 +39,7 @@ const data: CaseStudyData = {
   results: [
     '98% fewer accessibility errors, placing JSTOR in the Top 1% of the WebAIM Million homepage evaluation.',
     "60 to 70% of JSTOR's products use Pharos, with the rest planned.",
-    'One admin experience in place of several separate tools.',
+    'One admin experience in place of several separate tools. Publisher Admin activation rose from 28% in 2025 to 55% in 2026 so far (523 to 1,033 publishers), in a program that also included outreach and email campaigns.',
   ],
   why: [
     'Good systems let a small design team do consistent, accessible work across a larger organization.',
