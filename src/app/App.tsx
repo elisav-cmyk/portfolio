@@ -585,7 +585,7 @@ const PortfolioWireframes = () => {
                 Design leader for AI search and products people use in the real world. I{" "}
                 <a {...caseLink("ethical-ai")} className={heroLink}>set direction from research</a>,{" "}
                 <a {...caseLink("razr-foldable")} className={heroLink}>connect the people who need to agree</a>, and{" "}
-                <a {...caseLink("ai-library")} className={heroLink}>get stalled work moving</a>.
+                <a {...caseLink("ai-library")} className={heroLink}>build the teams that deliver</a>.
               </p>
             </div>
             <div className="px-5 py-6 text-small leading-relaxed">
@@ -601,7 +601,7 @@ const PortfolioWireframes = () => {
           <div className="cells grid-cols-2 lg:grid-cols-4 border-t-0">
             {[
               { value: "20", label: "Years leading design teams", detail: "Since 2006, at Motorola, Grubhub and JSTOR" },
-              { value: "33", label: "Designers led", detail: "6 studios in the US, Brazil and China" },
+              { value: "33", label: "Designers led", detail: "6 Motorola studios in the US, Brazil and China, through 7 direct reports, 2018–2020" },
               { value: "111M+", label: "People a year", detail: "Use the JSTOR products my team designs" },
               { value: "~1B", label: "Motorola devices shipped with my work", detail: "2002–2020: core-app research, then carrier teams, then whole studios" },
             ].map((stat) => (
@@ -672,7 +672,7 @@ const PortfolioWireframes = () => {
           <h2 id="looking-heading" className="m-0 px-5 pt-10 pb-3 cell-label font-normal">What I&rsquo;m looking for</h2>
           <div className="px-5 pt-5 pb-8">
             <p className="m-0 max-w-[56ch]" style={{ fontSize: "clamp(1.125rem, 1.6vw, 1.375rem)", lineHeight: 1.45 }}>
-              Director and Senior Director design leadership roles in AI, search and consumer platforms, where grounded AI, recommendations and assistive experiences help people find what matters and act on it, online and in the real world.
+              Director and Senior Director design leadership roles in AI, search and consumer platforms, where grounded AI, recommendations and assistive experiences help people find what matters and act on it, online and in the real world, and where AI makes complex professional work faster.
             </p>
           </div>
         </section>
