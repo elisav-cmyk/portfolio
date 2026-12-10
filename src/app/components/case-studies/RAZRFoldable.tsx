@@ -52,7 +52,7 @@ const data: CaseStudyData = {
       ],
     },
   ],
-  results: ["The razr won a 2020 Red Dot \"Best of the Best,\" the top distinction in Red Dot product design, among more than 6,500 products from 60 countries.", "I presented the razr experience to Verizon's senior leadership when they visited Chicago to plan the launch.", "The industrial designer was promoted to Senior Designer. She and the UI designer both became Design Managers after I left Motorola.", "\"The cover display makes much better use of its small size than the Galaxy Fold.\" (Android Central, December 2019)"],
+  results: ["The razr won a 2020 Red Dot \"Best of the Best,\" the top distinction in Red Dot product design, among more than 6,500 products from 60 countries.", "I presented the razr experience to Verizon's senior leadership in Chicago for approval before launch, and then on stage at the 2019 global launch event.", "The industrial designer was promoted to Senior Designer. She and the UI designer both became Design Managers after I left Motorola.", "\"The cover display makes much better use of its small size than the Galaxy Fold.\" (Android Central, December 2019)"],
   resultsFigure: { src: redDotImage, alt: 'Red Dot Award: Best of the Best 2020' },
   why: ["What I'm proudest of is the team. Designers new to mobile built a phone CNET called \"one of the most novel phones in recent memory\" (November 2019)."],
 };
