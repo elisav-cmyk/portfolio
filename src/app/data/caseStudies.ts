@@ -2,7 +2,8 @@
 // The Work page, the sticky case study nav, the case study footer and
 // the build step that creates /work/<id>/index.html all read this list.
 // Order: strongest to weakest for Google director roles such as Real World Journeys.
-// Moto app is 4th because it shows help in the moment; platform and design system stories are last.
+// Seeklight is 2nd as the strongest enterprise AI workflow story; Pharos is 6th for its AI delivery
+// and alt text work. The first six get image cards on the Work page.
 export interface CaseStudyMeta {
   id: string;
   title: string;
@@ -11,14 +12,14 @@ export interface CaseStudyMeta {
 
 export const CASE_STUDIES: CaseStudyMeta[] = [
   { id: "ethical-ai", title: "AI That Shows Its Sources", company: "JSTOR" },
+  { id: "ai-library", title: "Archives in Hours, Not Weeks", company: "JSTOR" },
   { id: "grubhub-direct", title: "Restaurants Own Their Orders", company: "Grubhub" },
   { id: "razr-foldable", title: "Bringing Back the RAZR", company: "Motorola" },
   { id: "moto-app", title: "Turning Hidden Features into Daily Habits", company: "Motorola" },
+  { id: "ecosystem-infrastructure", title: "Reactivating Pharos", company: "JSTOR" },
   { id: "mobile-parity", title: "Taking JSTOR Mobile", company: "JSTOR" },
-  { id: "ai-library", title: "Archives in Hours, Not Weeks", company: "JSTOR" },
   { id: "camera-redesign", title: "Starting the Camera Over", company: "Motorola" },
   { id: "one-platform", title: "When the Gallery Met the Library", company: "JSTOR" },
-  { id: "ecosystem-infrastructure", title: "Reactivating Pharos", company: "JSTOR" },
 ];
 
 export const PAGES = ["home", "work", "leadership", "impact"] as const;
