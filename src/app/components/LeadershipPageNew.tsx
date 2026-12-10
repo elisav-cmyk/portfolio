@@ -66,7 +66,7 @@ const career = [
     org: 'Motorola Mobility',
     role: 'Head of Global UX',
     years: '2018–2020',
-    text: 'Led 33 designers across 6 studios in Chicago, São Paulo, Beijing, Shanghai, Shenzhen and Nanjing, for a 24-device portfolio.',
+    text: 'Led 33 designers across 6 studios in Chicago, São Paulo, Beijing, Shanghai, Shenzhen and Nanjing, for a 24-device portfolio. Had 7 direct reports across UI, UX and content strategy, including the UX senior manager and UI manager who ran the 4 China studios.',
   },
   {
     org: 'Motorola Mobility',
@@ -209,7 +209,7 @@ export const LeadershipPageContent = () => {
         <div className="cells-flex border-t-0">
           <div className="cell-main flex flex-col gap-5">
             <p className={`${body} m-0`}>
-              I build design teams and lead large, hard projects: the Android RAZR foldable, which earned a
+              I build design teams and lead programs across hardware, platforms and AI: the Android RAZR foldable, which earned a
               Red Dot &quot;Best of the Best&quot;; an LLM research tool rolled out to about 11,400 institutions;
               and hybrid AI search for a platform that serves 111M+ people a year.
             </p>
@@ -284,9 +284,19 @@ export const LeadershipPageContent = () => {
       <Section
         id="building-teams"
         title="Building Teams and Systems"
-        intro="I've led nearly every discipline a design organization needs, from UX, UI, motion and industrial design to research, content and accessibility, and hired 20+ designers and design leaders. I hire for the gap, then give people the space to lead. I've also advised graduate students at Northwestern University since 2018."
+        intro="I've led nearly every discipline a design organization needs, from UX, UI, motion and industrial design to research, content and accessibility, and hired 20+ designers and design leaders. I hire for the gap, then give people the space to lead. I've mentored graduate students at Northwestern University since 2018 and spoken to classes at IIT's Institute of Design, where I did my graduate work."
       >
         <div className="cells grid-cols-1 md:grid-cols-2">
+          <Card title="Design strategy, year over year" className="md:col-span-2">
+            <p className={body}>
+              In 2023 I wrote a product story reviewed with the CEO and the head of product. In 2024 I led the story
+              for Stewardship and championed building it into JSTOR&apos;s services instead of a standalone product,
+              then presented the combined solution across the organization. In 2025 my team&apos;s Vision Types
+              concepts went straight to product teams, which shipped &quot;how this item relates to your search&quot;
+              and the JPASS subscription, tiers and price before login. Now I&apos;m leading a 2 to 3 year vision type
+              for Stewardship and JSTOR, presented to the Senior VP of Product.
+            </p>
+          </Card>
           <Card title="A new team for the RAZR relaunch">
             <p className={body}>
               I gave the 2019 RAZR relaunch to a team new to this kind of work and managed them directly through

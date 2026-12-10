@@ -11,15 +11,15 @@ const data: CaseStudyData = {
   subtitle: "Pharos, One Admin and accessibility across JSTOR",
   role: 'Director, Product Design, JSTOR',
   partners: 'Product Design, Engineering, Product Management',
-  glance: "Kept JSTOR's design system going as its executive champion, built an accessibility program that cut errors 98%, and guided one admin experience in place of several.",
+  glance: "Set governance for JSTOR's design system after its team was disbanded, hired the accessibility lead whose program cut errors 98%, and guided one admin experience in place of several.",
   context: [
     "JSTOR's products had grown apart. Teams built with different components, institutions managed their accounts through several separate admin tools, and accessibility varied from page to page. For a platform serving institutions in 194 countries, that meant slower launches, more inconsistency, and a real risk of shutting people out.",
   ],
   moves: [
     {
-      title: 'Kept the design system alive',
+      title: 'Set governance for a system without a team',
       paragraphs: [
-        "The dedicated team behind Pharos, JSTOR's design system, had been disbanded, and the cross-functional Pharos wickies guild was losing momentum. The problem wasn't missing components; it was the loss of central ownership. As executive champion, I accepted a federated model and argued in exchange for clear owners, GitHub contribution paths, acceptance criteria and maintenance expectations. I also advocated for a modern workflow built around reusable components documented in Storybook and checked with Chromatic visual regression testing. More recently, developers connected the Pharos GitHub repository to their AI coding tools. On the design side, I've explored Figma Code Connect and MCP, and our designers are improving how Figma connects to Storybook and our prototyping tools, so developers get more accurate examples.",
+        "The dedicated team behind Pharos, JSTOR's design system, had been disbanded, and the cross-functional Pharos wickies guild was losing momentum. The problem wasn't missing components; it was the loss of central ownership. As executive champion, I accepted a federated model and argued in exchange for clear owners, GitHub contribution paths, acceptance criteria and maintenance expectations. I also pushed for a modern workflow built around reusable components documented in Storybook and checked with Chromatic visual regression testing. More recently, developers connected the Pharos GitHub repository to their AI coding tools. We chose Figma's and Storybook's MCP servers over Code Connect. Figma's MCP is live on our designs, though it doesn't yet support every language we use, such as Vue. We now write specs in Claude for delivery, and we're testing shipping that work to production.",
       ],
     },
     {

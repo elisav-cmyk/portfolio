@@ -27,8 +27,9 @@ const numbers: Tile[] = [
   { size: "small", value: "~11,400", label: "Institutions", detail: "Where JSTOR's AI research tool rolled out" },
   { size: "small", value: "14,000+", label: "Institutions", detail: "Subscribe to JSTOR worldwide" },
   { size: "wide", kicker: "Devices", tint: true, value: "~1B", label: "Devices", detail: "Motorola phones shipped with my work, 2002–2020, as a researcher, carrier negotiator, designer and design leader" },
-  { size: "small", value: "23M+", label: "Moto App Active Users", detail: "Motorola" },
-  { size: "small", value: "20+", label: "Designers Hired", detail: "Across my Director roles" },
+  { size: "wide", value: "23M+", label: "Moto App Active Users", detail: "Motorola" },
+  { size: "wide", value: "20+", label: "Designers Hired", detail: "Across my Director roles" },
+  { size: "wide", value: "3", label: "Designers Who Moved Into Management", detail: "Two RAZR designers became Design Managers; a UX mentor I coached went on to manage the Chicago UX studio" },
 ];
 
 const tileLayout = {
