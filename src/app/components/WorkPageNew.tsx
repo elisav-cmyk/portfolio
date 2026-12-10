@@ -240,7 +240,6 @@ export const WorkPageContent: React.FC<WorkPageProps> = ({
       title: "Restaurants Own Their Orders",
       company: "Grubhub Direct: commission-free ordering for local restaurants",
       caseStudyId: "grubhub-direct",
-      imageBg: "bg-secondary",
       imagePosition: "object-top",
     },
   ];
