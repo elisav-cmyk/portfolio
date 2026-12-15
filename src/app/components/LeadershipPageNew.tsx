@@ -78,7 +78,7 @@ const career = [
     org: 'Motorola Mobility',
     role: 'Director, São Paulo Studio, Consumer Experience Design',
     years: '2016–2017',
-    text: 'Moved to São Paulo in 2015 to manage the UX team, then became Director of the multidisciplinary studio of 13.',
+    text: 'Moved to São Paulo in 2015 to manage the UX team, then became Director of the multidisciplinary studio of 13. Our shopper research led to HelloU (20M+ devices), and our AR kiosk let shoppers see a Moto Mod in 3D.',
   },
   {
     org: 'Motorola',

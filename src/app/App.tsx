@@ -672,7 +672,7 @@ const PortfolioWireframes = () => {
           <h2 id="looking-heading" className="m-0 px-5 pt-10 pb-3 cell-label font-normal">What I&rsquo;m looking for</h2>
           <div className="px-5 pt-5 pb-8">
             <p className="m-0 max-w-[56ch]" style={{ fontSize: "clamp(1.125rem, 1.6vw, 1.375rem)", lineHeight: 1.45 }}>
-              Director and Senior Director design leadership roles in AI, search and consumer platforms, where grounded AI, recommendations and assistive experiences help people find what matters and act on it, online and in the real world, and where AI makes complex professional work faster.
+              Director and Senior Director design leadership roles in AI, search, commerce and consumer platforms, where grounded AI, recommendations and assistive experiences help people find what matters, decide and act on it, online and in the real world, and where AI makes complex professional work faster.
             </p>
           </div>
         </section>
